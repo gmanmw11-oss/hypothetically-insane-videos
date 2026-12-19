@@ -14,7 +14,7 @@ def make(with_text=True):
     img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8), "RGB")
     d_ = ImageDraw.Draw(img, "RGBA")
     W = 26
-    cy = C * (0.93 if with_text else 1.04)
+    cy = C * (0.84 if with_text else 1.04)
     # signal waves from antenna tip
     tip = (C + 200, cy - 560)
     for k, r in enumerate((70, 125, 180)):
@@ -60,14 +60,13 @@ def make(with_text=True):
         y = by0 + 500 + k * 36; d_.rounded_rectangle([kx - 70, y, kx + 70, y + 14], 7, fill=(140, 30, 40))
     if with_text:
         # banner
-        ty = by1 + 190
-        d_.rounded_rectangle([C - 690 + 18, ty - 150 + 22, C + 690 + 18, ty + 150 + 22], 70, fill=(0, 0, 0, 120))
-        d_.rounded_rectangle([C - 690, ty - 150, C + 690, ty + 150], 70, fill=YEL, outline=OUT, width=W + 4)
-        f1 = ImageFont.truetype(FB, 88); f2 = ImageFont.truetype(FB, 150)
-        d_.text((C, ty - 78), "THE", font=f1, fill=OUT, anchor="mm")
-        d_.text((C, ty + 40), "STORY STATION", font=f2, fill=OUT, anchor="mm")
-        # shrink check
-        w = d_.textlength("STORY STATION", font=f2); assert w < 1260, w
+        ty = by1 + 215; bw, bh = 600, 195
+        d_.rounded_rectangle([C - bw + 18, ty - bh + 22, C + bw + 18, ty + bh + 22], 80, fill=(0, 0, 0, 120))
+        d_.rounded_rectangle([C - bw, ty - bh, C + bw, ty + bh], 80, fill=YEL, outline=OUT, width=W + 4)
+        f2 = ImageFont.truetype(FB, 150)
+        d_.text((C, ty - 80), "THE STORY", font=f2, fill=OUT, anchor="mm")
+        d_.text((C, ty + 85), "STATION", font=f2, fill=OUT, anchor="mm")
+        w = d_.textlength("THE STORY", font=f2); assert w < 2 * bw - 120, w
     return img.convert("RGB").resize((1024, 1024), Image.LANCZOS)
 
 make(True).save("/home/user/hypothetically-insane-videos/branding/story-station-pfp.png")
