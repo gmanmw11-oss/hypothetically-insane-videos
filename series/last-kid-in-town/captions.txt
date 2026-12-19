@@ -7,3 +7,4 @@ Playlist: "Last Kid in Town"
 Ep 2 plan: open with "You chose A/B..." using the winning comment; post within ~48h; keep ≤45s.
 
 v5: character voices (narrator unchanged; Milo = kid voice, Mom = slow whisper, TV = deep voice), horror score, dramatic pauses. Council 9.5 / 9.5 / 9.6.
+v6: realistic action sounds (knocks, door bang, knob rattle, door creak, growl, footsteps, engines, car chime, clock clunk, TV power-on, peephole click).
