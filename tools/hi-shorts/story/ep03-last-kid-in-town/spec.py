@@ -5,6 +5,14 @@ exec(open("/home/user/hi-shorts/story/storykit.py").read())
 exec(open("/home/user/hi-shorts/story/ep02-last-kid-in-town/spec.py").read().split("SCENES = [")[0].split('exec(open("/home/user/hi-shorts/story/storykit.py").read())')[1])
 TWIST_SCENE = 3; MUSIC_ROOT = 38; MUSIC_BPM = 70; MOOD = "horror"
 BADGE_AFTER = 3.0
+
+def glow_eyes(g, x, y, s, t, al=255):   # Ep 3+: monsters have RED eyes (yellow = real Mom's night-light glint)
+    bl = 0.15 if (t % 2.7) < 0.12 else 1.0
+    for side in (-1, 1):
+        ex = x + side * 26 * s
+        for rr, aa in ((26, 40), (18, 70)): g.ellipse(ex, y, rr * s, rr * s * 0.7 * bl, fill=(255, 40, 30, int(aa * al / 255)))
+        g.ellipse(ex, y, 12 * s, 7 * s * bl, fill=(255, 60, 40, al))
+        if bl > 0.5: g.ellipse(ex, y, 2.5 * s, 6 * s, fill=(20, 0, 0, al))
 _badge0 = badge
 def badge(g, t=None):
     if t is not None and t < BADGE_AFTER: return
@@ -60,6 +68,12 @@ def s2(g, t, a):   # push-in on mom + fridge-note flashback inset
     u = prog(t, A(2, "s"), A(2, "e"))
     bedroom(g, t); g.d.rectangle([0, 0, W * K, H * K], fill=(10, 15, 40, 90))
     nice_mom(g, 270, 470, 0.7 + 0.25 * u, t, worried=False)
+    if t > A(2, "l:2") - 0.05:
+        nightlight(g, 420, 740, t, 2.2); g.circle(420, 740, 150, fill=(255, 220, 60, 40))
+        g.rrect(330, 830, 510, 866, 14, fill=(0, 0, 0, 190)); g.text(420, 848, "NIGHT-LIGHT", 20, fill=hexc("#ffd23f"), sw=0.0, shadow=False)
+        ms = 1.3 * (0.7 + 0.25 * u)
+        for side in (-1, 1): g.circle(270 + side * 46 * ms - 8, 470 - 14 * ms, 9, fill=(255, 225, 80, 230))
+        vignette(g); badge(g, t); return
     g.rrect(300, 640, 520, 840, 12, fill=(0, 0, 0, 200), outline=WHITE, w=3)
     g.text(410, 662, "EP 2 FLASHBACK", 15, fill=hexc("#ffd23f"), sw=0.0, shadow=False)
     fridge_s = 0.42
@@ -75,7 +89,7 @@ def s3(g, t, a):   # scratching; eyes in the gap under the door
         g.rrect(-20, 500, 560, 545, 0, fill=(6, 4, 8, 255))
         for side in (-1, 1): g.rrect(270 + side * 150 - 60, 500, 270 + side * 150 + 60, 545, 0, fill=(255, 225, 150, 230))
         glow_eyes(g, 270, 522, 2.6, t)
-        for r_, al in ((120, 30), (70, 50)): g.ellipse(270, 600, r_ * 2, r_ * 0.5, fill=(255, 220, 60, al))
+        for r_, al in ((120, 30), (70, 50)): g.ellipse(270, 600, r_ * 2, r_ * 0.5, fill=(255, 40, 30, al))
         for k in range(5): g.line([(140 + k * 60, 130), (160 + k * 60, 460)], (20, 10, 8, 255), 7)
         vignette(g); badge(g, t); return
     door(g, t, shake=0.6 if t > A(3, "l:1") else 0.2)
