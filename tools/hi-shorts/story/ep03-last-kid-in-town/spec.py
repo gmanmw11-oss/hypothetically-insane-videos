@@ -101,7 +101,7 @@ def window_panel(g, x0, y0, x1, y1, t, lurk=True):
         g.poly([(fx - 24 * z, fy - 95 * z), (fx + 24 * z, fy - 95 * z), (fx + 46 * z, fy), (fx - 46 * z, fy)], fill=(6, 4, 8, 255))
         glow_eyes(g, fx, fy - 122 * z, 0.55 * z, t)
     g.line([((x0 + x1) / 2, y0 + 40), ((x0 + x1) / 2, y1 - 60)], hexc("#d9d0c1"), 8)
-    g.text((x0 + x1) / 2, y1 - 35, "2ND FLOOR DROP", 16, fill=hexc("#ffd23f"), sw=0.0, shadow=False)
+    g.text((x0 + x1) / 2, y1 - 35, "LONG WAY DOWN", 16, fill=hexc("#ffd23f"), sw=0.0, shadow=False)
 def attic_panel(g, x0, y0, x1, y1, t, eyes=True):
     g.rrect(x0, y0, x1, y1, 0, fill=hexc("#2e2b38"))
     g.rrect(x0 + 50, y0 + 30, x1 - 50, y0 + 110, 4, fill=hexc("#05050a"), outline=hexc("#7d5a46"), w=6)
@@ -117,8 +117,8 @@ def s4(g, t, a):
     g.rrect(-20, 0, 560, 980, 0, fill=hexc("#0b0a10"))
     if t < A(4, "l:1"):   # zoom on the window; figure appears on "drop"
         z = 1 + 0.15 * prog(t, A(4, "s"), A(4, "l:1"))
-        window_panel(g, 0, 160, 540, 900, t, lurk=(1.6 * z) if t > A(4, "w:drop") - 0.15 else False); vignette(g); badge(g, t); return
-    window_panel(g, 0, 250, 268, 840, t, lurk=t > A(4, "w:drop")); attic_panel(g, 272, 250, 540, 840, t, eyes=t > A(4, "w:attic") - 0.2)
+        window_panel(g, 0, 160, 540, 900, t, lurk=(1.6 * z) if t > A(4, "w:long") - 0.1 else False); vignette(g); badge(g, t); return
+    window_panel(g, 0, 250, 268, 840, t, lurk=t > A(4, "w:down")); attic_panel(g, 272, 250, 540, 840, t, eyes=t > A(4, "w:attic") - 0.2)
     for x, s_ in ((134, "WINDOW"), (406, "ATTIC")):
         g.rrect(x - 70, 160, x + 70, 196, 14, fill=(0, 0, 0, 190)); g.text(x, 178, s_, 20, fill=WHITE, sw=0.0, shadow=False)
     vignette(g); badge(g, t)
@@ -145,7 +145,7 @@ SCENES = [
  dict(bg=("#000000", "#000000"), fx=[], items=[dict(k="custom", fn=s3)],
    sfx=[("scratch", "s"), ("scratch", "s+0.5"), ("scratch", "s+1.0"), ("rattle", "l:1"), ("heartbeat", "l:1", 3.0)]),
  dict(bg=("#000000", "#000000"), fx=[], items=[dict(k="custom", fn=s4)],
-   sfx=[("riser", "s", "l:1"), ("hit", "w:drop"), ("growl", "w:attic", 1.0), ("bang", "e-0.2")]),
+   sfx=[("riser", "s", "l:1"), ("hit", "w:down"), ("growl", "w:attic", 1.0), ("bang", "e-0.2")]),
  dict(bg=("#000000", "#000000"), fx=[], items=[dict(k="custom", fn=s5),
    dict(k="title", text="WINDOW OR ATTIC?", y=200, size=50, color="#ffffff", at="s", until="le:1+0.15"),
    dict(k="pill", text="COMMENT A OR B + WHY", y=775, size=30, color="#ffd23f", at="s+0.6", pulse=True, until="le:1+0.15"),
