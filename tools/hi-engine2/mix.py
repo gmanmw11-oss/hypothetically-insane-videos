@@ -9,7 +9,7 @@ LINES = json.load(open("audio/lines.json"))
 EVENTS = json.load(open("events.json"))
 META = json.load(open("meta.json"))
 R0 = META.get("root", 33)
-t = 0.3
+t = float(__import__("os").environ.get("HI_LEAD","0.3"))
 for sc in LINES:
     for l in sc: l["start"] = t; t += l["dur"] + l["pause"]
 TOTAL = t + 0.3

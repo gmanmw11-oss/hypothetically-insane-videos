@@ -36,7 +36,7 @@ async def main():
             lines.append({"text": text, "file": p, "words": words, "dur": eff, "pause": pause})
         out.append(lines)
     json.dump(out, open("audio/lines.json", "w"), indent=1)
-    t = 0.3
+    t = float(__import__("os").environ.get("HI_LEAD","0.3"))
     for sc in out:
         for l in sc: t += l["dur"] + l["pause"]
     print("total ~", round(t + 0.3, 1), "s")

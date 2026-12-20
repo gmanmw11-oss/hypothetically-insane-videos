@@ -11,7 +11,7 @@ FONT_BLACK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 FONT_BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 
 LINES = json.load(open("audio/lines.json"))
-_t = 0.3
+_t = float(__import__("os").environ.get("HI_LEAD","0.3"))
 for sc in LINES:
     for l in sc:
         l["start"] = _t; _t += l["dur"] + l["pause"]

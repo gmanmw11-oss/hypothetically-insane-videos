@@ -48,12 +48,15 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Council scored 9.5/9.5/9.5.
   - YouTube: 1.2k views, **61.5% stayed** (up from 45%), 11 likes, 2 comments. Comments are the weak spot.
   - It was being posted to TikTok on Dec 20.
-- **Ep 3 (next):** I need to tell Claude which vote won (A or B). Fixes planned:
-  - Start talking at 0.0s.
-  - Add motion in frame 0.
-  - Hide the "EP 3" badge for the first few seconds.
-  - Use a one-tap emoji vote ("comment 🍪 or 🪜").
-  - Run it through the council until 9.5.
+- **Ep 3 (done, Dec 20):** viewers voted **B** (Upstairs Mom was real).
+  - Kitchen Mom turns into a shadow monster ("KITCHEN MOM WAS THE FAKE"). Milo runs upstairs to the real mom, who knows about his peanut allergy (Ep 2 flashback of the fridge note).
+  - Glowing yellow eyes under the bedroom door: "Milo... let Mommy in."
+  - Two ways out: the window (a yellow-eyed figure on the lawn, 2nd-floor drop) or the attic (white blinking eyes). The eye colours are a clue for viewers to argue over.
+  - Vote: **A = Window, B = Attic**. I want letters, not emoji. Ends with "Comment A or B, and why. Pick wrong... and she gets in", then black with an eye flash so it loops.
+  - 25.4s. Narration starts at 0.0s. EP badge hidden for the first 3s. Council 9.5/9.6/9.5 after 4 rounds.
+  - Video `series/last-kid-in-town/ep03-last-kid-in-town.mp4`, captions `series/last-kid-in-town/ep03/captions.txt`, source `tools/hi-shorts/story/ep03-last-kid-in-town/`.
+- **Ep 4 (next):** I need to tell Claude which vote won (A = window or B = attic). Keep the Ep 3 format: monster or payoff in frame 0, a recap pill for new viewers, a danger on both choices, and "A or B + why".
+- **Engine:** `HI_LEAD=0.0` makes narration start at 0.0s (the default is 0.3). Ep 3's spec reuses Ep 2's helper functions by exec'ing Ep 2's spec, so keep that folder.
 - Captions and pinned comments are in `series/last-kid-in-town/`.
 
 ## Puzzles: "Find the Odd Emoji" (`puzzles/find-the-odd-emoji/`, source `tools/hi-shorts/emoji/`)

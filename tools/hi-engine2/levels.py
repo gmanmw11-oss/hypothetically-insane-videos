@@ -1,6 +1,6 @@
 import numpy as np, json
 d = np.load("audio/stems.npz"); SR = 6000
-L = json.load(open("audio/lines.json")); t = 0.3; st = []
+L = json.load(open("audio/lines.json")); t = float(__import__("os").environ.get("HI_LEAD","0.3")); st = []
 for sc in L:
     st.append(t)
     for l in sc: t += l["dur"] + l["pause"]
