@@ -19,7 +19,7 @@ Paste this into the new chat:
   - Milo: `en-US-AnaNeural +10%`
   - Mom: `en-US-AriaNeural -10%, -6Hz, vol -15%`
   - TV: `en-US-GuyNeural -12%, -14Hz`
-  - Fake Mom (from Ep 3 on): `en-US-AriaNeural -30%, -28Hz, vol -12%`. Deeper and slower than real Mom so viewers can tell them apart.
+  - Fake Mom (from Ep 3 on): `en-US-MichelleNeural -35%, -45Hz, vol -10%`, plus an echo added with `fake_fx.sh` after the voice step (see the Ep 3 folder). It must sound clearly different from real Mom.
 - **Approvals:** never upload or post anything without asking me first.
 - **"Ask the council":** spawn 3 reviewer agents (a Data Analyst, a Viewer Critic and a Growth Strategist). Give them key frames and the script, and iterate until **all three score 9.5 or higher**. I skip the council when a video copies an already-approved format.
 

@@ -1,7 +1,7 @@
 RATE = "+12%"
 SAME = dict(rate="+12%", pitch="+12Hz")                                       # narrator (unchanged)
 MOM_V = dict(voice="en-US-AriaNeural", rate="-10%", pitch="-6Hz", vol="-15%")  # mom voice (same as Ep 2)
-FAKE_V = dict(voice="en-US-AriaNeural", rate="-30%", pitch="-28Hz", vol="-12%") # the fake one: deeper + slower than real Mom
+FAKE_V = dict(voice="en-US-MichelleNeural", rate="-35%", pitch="-45Hz", vol="-10%") # the fake one: different voice, much deeper + slower, echo added after
 MILO_V = dict(voice="en-US-AnaNeural", rate="+10%")
 N = SAME
 VOICE = [
