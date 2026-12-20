@@ -49,23 +49,34 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Council scored 9.5/9.5/9.5.
   - YouTube: 1.2k views, **61.5% stayed** (up from 45%), 11 likes, 2 comments. Comments are the weak spot.
   - It was being posted to TikTok on Dec 20.
-- **Ep 3 (done, Dec 20):** viewers voted **B** (Upstairs Mom was real).
-  - Kitchen Mom turns into a shadow monster ("KITCHEN MOM WAS THE FAKE"). Milo runs upstairs to the real mom, who knows about his peanut allergy (Ep 2 flashback of the fridge note).
-  - Glowing yellow eyes under the bedroom door: "Milo... let Mommy in."
-  - Two ways out: the window ("we could jump out the window... but it's a long way down", with a red-eyed figure on the lawn) or the attic ("or hide in the attic... but something's already up there", white blinking eyes). The eye colours are a clue for viewers to argue over.
-  - **Eye-colour rule (continuity):** monsters have RED eyes. Real Mom's yellow glint in Ep 2 was her night-light (explained in Ep 3). The attic eyes are WHITE, meaning not a monster; the planned idea is that it's another kid hiding.
-  - Vote: **A = Window, B = Attic**. I want letters, not emoji. Ends with "Comment A or B, and why. Pick wrong... and she gets in", then black with an eye flash so it loops.
-  - 32.5s. Narration starts at 0.0s. EP badge hidden for the first 3s. Council 9.5/9.6/9.5 after 4 rounds.
-  - Video `series/last-kid-in-town/ep03-last-kid-in-town.mp4`, captions `series/last-kid-in-town/ep03/captions.txt`, source `tools/hi-shorts/story/ep03-last-kid-in-town/`.
-- **Ep 3 result + re-cut:** the posted version got only **36% stayed** on YouTube. Why: frame 0 was a near-black monster with 3 layers of text, and the narrator gave away the answer in the first second.
-  - Re-cut `series/last-kid-in-town/ep03-last-kid-in-town-recut.mp4` (24.2s, council 9.5/9.5/9.5).
-  - Frame 0 is a BRIGHT bedroom: scared Mom and Milo, claw marks on the door, and big red eyes already open in the gap under it (about 60% of frame height, out of the bottom UI zone). Headline is a question on a pill: "WHO'S AT MILO'S DOOR?"
-  - Narration: "Mom's here... so who's at the door?" then fake voice "Milo, let Mommy in."
-  - The payoff and reveal come after the hook, then night-light, window/attic, and vote.
-  - The original posted source is kept as `script_v1_posted.py` / `spec_v1_posted.py`.
-  - **Hook rules learned:** bright frame 0 with a scared face plus a visible threat, ONE question headline, no spoiler in the first 5s, faces and threat above the bottom 25% of the frame, and captions max 16 characters per chunk (keep the first chunk unambiguous).
-- **Ep 4 (next):** I need to tell Claude which vote won (A = window or B = attic). Keep the Ep 3 format: monster or payoff in frame 0, a recap pill for new viewers, a danger on both choices, and "A or B + why".
-- **Engine:** `HI_LEAD=0.0` makes narration start at 0.0s (the default is 0.3). Ep 3's spec reuses Ep 2's helper functions by exec'ing Ep 2's spec, so keep that folder.
+- **Ep 3:** viewers voted **B** (Upstairs Mom was real).
+  - **First posted version:** got only **36% stayed** on YouTube. It opened on a near-black monster with 3 layers of text, and the narrator gave away the answer in the first second. Source kept as `script_v1_posted.py` / `spec_v1_posted.py`; video `ep03-last-kid-in-town.mp4`.
+  - **Re-cut** (USE THIS ONE): `series/last-kid-in-town/ep03-last-kid-in-town-recut.mp4`, 24.2s, council 9.5/9.5/9.5. Source `tools/hi-shorts/story/ep03-last-kid-in-town/` (`script.py`, `spec.py`).
+  - Re-cut story:
+    - Frame 0: a BRIGHT bedroom, scared Mom and Milo, claw marks on the door, big red eyes under it, and the pill "WHO'S AT MILO'S DOOR?". Narrator: "Mom's here... so who's at the door?" Fake Mom: "Milo, let Mommy in."
+    - "You voted Upstairs Mom... you WERE right" cuts to the Kitchen Mom monster ("KITCHEN MOM WAS THE FAKE").
+    - Real Mom: "That yellow glint? My night-light."
+    - "Out the window? Look who's waiting." (red-eyed figure on the lawn). "The attic? Something's already up there." (white blinking eyes).
+    - Vote **A = Window, B = Attic**, using letters, not emoji. "Comment A or B, and why. Pick wrong... and she gets in." Then black with a red-eye flash, so it loops.
+  - Not posted to TikTok yet. Plan: TikTok gets the re-cut, about 7 PM, 1–2 days after Ep 2's TikTok post. On YouTube, don't delete the original (its comments hold the votes). Captions and pinned comment are in `series/last-kid-in-town/ep03/captions.txt`.
+- **Continuity rules:**
+  - Monsters have RED eyes. Real Mom's yellow glint in Ep 2 was her night-light.
+  - The attic eyes are WHITE, meaning not a monster. Planned Ep 4 idea: it's another kid who's been hiding since 3:33, so Milo isn't the last kid after all. I haven't confirmed which answer is "right".
+  - Nobody jumps out windows (kid-safe).
+  - Fake Mom must sound clearly different from real Mom (see voices above).
+- **Hook rules (learned from 36% vs 61.5%):**
+  - Frame 0 is BRIGHT, with a scared face plus a visible threat.
+  - ONE question headline on a pill.
+  - No spoiler in the first ~5s.
+  - Faces and the threat sit above the bottom 25% of the frame, where the buttons and caption cover it.
+  - Captions split at 16 characters per chunk, so the first chunk must read unambiguously.
+  - Keep it around 25s or shorter.
+  - Council members say 70% stayed is possible but not guaranteed; 55–65% is a strong result for a later episode.
+- **Ep 4 (next):** I need to tell Claude which vote won (A = window or B = attic). Use the hook rules above.
+- **Engine:**
+  - `HI_LEAD=0.0` makes narration start at 0.0s (the default is 0.3).
+  - Ep 3's spec reuses Ep 2's helper functions by exec'ing Ep 2's spec, so keep that folder.
+  - Build Ep 3: `HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> voice`, then `<dir>/fake_fx.sh` (adds the echo to the fake-mom line, `audio/s0_1.mp3`), then `HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> check video mix final`.
 - Captions and pinned comments are in `series/last-kid-in-town/`.
 
 ## Puzzles: "Find the Odd Emoji" (`puzzles/find-the-odd-emoji/`, source `tools/hi-shorts/emoji/`)
@@ -88,3 +99,11 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Openers with a real surprising fact or a dare work. "What if you were a cat?" style openers flopped.
 - **Quiz Universe bio (TikTok):** "🪐 Find the odd emoji, brain teasers & quizzes 🧠 New puzzle every day 👇"
 - **Money:** YouTube Partner Program needs 1k subs plus 10M Shorts views in 90 days, or 4k watch hours; the early fan-funding tier needs 500 subs plus 3M Shorts views. Long "full story" compilations help with the watch hours. Instagram is optional extra reach.
+
+## Storage (pending decision)
+- The repo is about 2 GB, almost all MP4s in git history. GitHub warns above about 1 GB, and one push is capped at 2 GB.
+- Options I offered:
+  1. Commit only FINAL videos, not every re-render.
+  2. Stop committing MP4s at all; just send them in chat, since the scripts rebuild any video.
+  3. Rewrite history to strip old MP4s. This can't be undone, so only do it if I explicitly approve.
+- I haven't chosen yet. Until I do, follow option 1.
