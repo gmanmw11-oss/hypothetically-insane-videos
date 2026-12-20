@@ -96,7 +96,21 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
 - **What did well on Hypothetically Insane:**
   - Ants "what if": 1.1k views, 68% watched.
   - "$10M but never sleep": 552 views, 58% watched.
-  - Openers with a real surprising fact or a dare work. "What if you were a cat?" style openers flopped.
+  - "What if you woke up as a cat for a day" (video 13, 107s): 1.2k views, **65% stayed**, +6 subs.
+  - Openers with a real surprising fact or a dare work.
+- **"Animal for a day" format** (`tools/hi-shorts/animals/`, finals in `videos/61-*`, `videos/62-*`; captions in `animals/captions.txt`):
+  - Built from the council's review of the cat video, which scored it 6/6.5/5.5 (too long, too many facts per block, cluttered HUD, late follow ask).
+  - The new format:
+    - A surprising-fact hook in the first 2s.
+    - 4 time blocks (with timeline chips), 1 fact each.
+    - A single "X LEVEL" meter.
+    - The twist at about 75% of runtime.
+    - A "Next up: <animal>" line before the follow ask.
+    - 40–50s total.
+  - Octopus (61) and Goldfish (62): the council scored 9.5/9.5/9.5 after 3 rounds. Not posted yet.
+  - Next up: crow (promised in the Goldfish video), then elephant and penguin. Verify facts first.
+  - Build: `HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> voice check video mix final`.
+  - Cheap council: 1 subagent playing all 3 reviewers (used when credits matter).
 - **Quiz Universe bio (TikTok):** "🪐 Find the odd emoji, brain teasers & quizzes 🧠 New puzzle every day 👇"
 - **Money:** YouTube Partner Program needs 1k subs plus 10M Shorts views in 90 days, or 4k watch hours; the early fan-funding tier needs 500 subs plus 3M Shorts views. Long "full story" compilations help with the watch hours. Instagram is optional extra reach.
 
