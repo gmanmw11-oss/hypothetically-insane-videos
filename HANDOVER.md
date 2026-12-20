@@ -57,6 +57,13 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Vote: **A = Window, B = Attic**. I want letters, not emoji. Ends with "Comment A or B, and why. Pick wrong... and she gets in", then black with an eye flash so it loops.
   - 32.5s. Narration starts at 0.0s. EP badge hidden for the first 3s. Council 9.5/9.6/9.5 after 4 rounds.
   - Video `series/last-kid-in-town/ep03-last-kid-in-town.mp4`, captions `series/last-kid-in-town/ep03/captions.txt`, source `tools/hi-shorts/story/ep03-last-kid-in-town/`.
+- **Ep 3 result + re-cut:** the posted version got only **36% stayed** on YouTube. Why: frame 0 was a near-black monster with 3 layers of text, and the narrator gave away the answer in the first second.
+  - Re-cut `series/last-kid-in-town/ep03-last-kid-in-town-recut.mp4` (24.2s, council 9.5/9.5/9.5).
+  - Frame 0 is a BRIGHT bedroom: scared Mom and Milo, claw marks on the door, and big red eyes already open in the gap under it (about 60% of frame height, out of the bottom UI zone). Headline is a question on a pill: "WHO'S AT MILO'S DOOR?"
+  - Narration: "Mom's here... so who's at the door?" then fake voice "Milo, let Mommy in."
+  - The payoff and reveal come after the hook, then night-light, window/attic, and vote.
+  - The original posted source is kept as `script_v1_posted.py` / `spec_v1_posted.py`.
+  - **Hook rules learned:** bright frame 0 with a scared face plus a visible threat, ONE question headline, no spoiler in the first 5s, faces and threat above the bottom 25% of the frame, and captions max 16 characters per chunk (keep the first chunk unambiguous).
 - **Ep 4 (next):** I need to tell Claude which vote won (A = window or B = attic). Keep the Ep 3 format: monster or payoff in frame 0, a recap pill for new viewers, a danger on both choices, and "A or B + why".
 - **Engine:** `HI_LEAD=0.0` makes narration start at 0.0s (the default is 0.3). Ep 3's spec reuses Ep 2's helper functions by exec'ing Ep 2's spec, so keep that folder.
 - Captions and pinned comments are in `series/last-kid-in-town/`.
