@@ -7,5 +7,5 @@ Tip: reply to the first 10–20 comments in the first hour.
 Build: HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> voice check video mix final   (HI_LEAD=0 = narration at 0.0s)
 
 RE-CUT (ep03-last-kid-in-town-recut.mp4), use for TikTok:
-Caption: Who's at Milo's door?? 😨 You picked the real Mom… now window or attic? A or B + why 👇 #horrorstory #story
+Caption: Who's at Milo's door?? 😨 You picked the real Mom… window or attic? A or B 👇 #horrorstory #story
 Pinned: A = Window 🪟 B = Attic 🪜 Lawn thing has RED eyes… attic eyes are white. Letter + why 👇
