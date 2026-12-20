@@ -1,0 +1,10 @@
+OK 01-car-into-a-lake
+FAIL 01-car-into-a-lake.log
+OK 02-caught-in-a-lightning-storm
+FAIL 02-caught-in-a-lightning-storm.log
+OK 03-smoke-in-your-room
+FAIL 03-smoke-in-your-room.log
+OK 06-burned-your-hand
+FAIL 06-burned-your-hand.log
+OK 07-phone-fell-in-water
+FAIL 07-phone-fell-in-water.log

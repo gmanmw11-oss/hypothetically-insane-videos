@@ -1,0 +1,3 @@
+OK 04-stuck-in-an-elevator
+OK 08-million-or-a-penny
+OK 10-birthday-paradox

@@ -1,0 +1,5 @@
+OK 06-burned-your-hand
+OK 07-phone-fell-in-water
+OK 08-million-or-a-penny
+OK 09-three-doors-game-show
+OK 10-birthday-paradox

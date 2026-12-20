@@ -1,0 +1,5 @@
+OK 01-car-into-a-lake
+OK 02-caught-in-a-lightning-storm
+OK 07-phone-fell-in-water
+OK 03-smoke-in-your-room
+OK 06-burned-your-hand

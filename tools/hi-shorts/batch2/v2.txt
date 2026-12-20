@@ -1,0 +1,5 @@
+OK 04-stuck-in-an-elevator
+OK 05-sudden-nosebleed
+FAIL 08-million-or-a-penny
+OK 09-three-doors-game-show
+OK 10-birthday-paradox

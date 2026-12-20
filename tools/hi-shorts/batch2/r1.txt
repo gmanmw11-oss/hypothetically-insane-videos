@@ -1,0 +1,5 @@
+OK 01-car-into-a-lake
+OK 02-caught-in-a-lightning-storm
+OK 03-smoke-in-your-room
+OK 04-stuck-in-an-elevator
+OK 05-sudden-nosebleed

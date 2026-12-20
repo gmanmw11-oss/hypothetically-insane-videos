@@ -1,0 +1,45 @@
+TWIST_SCENE = 3; MUSIC_ROOT = 58; MUSIC_BPM = 134; HUD = None
+SCENES = [
+ dict(bg=("#1b4332", "#081c15"), fx=["dots"], items=[
+   dict(k="rain", ch="💵", n=18, speed=160, size=44, at="s", until="l:1"),
+   dict(k="title", text="$1,000,000", y=240, size=76, color="#3fd17a", at="s", nopop=True, sfx=False),
+   dict(k="title", text="60 DAYS ALONE IN A CAVE", y=310, size=38, at="s", nopop=True, sfx=False),
+   dict(k="emoji", ch="🤑", x=270, y=500, size=200, at="s", until="l:1", anim=["pulse"]),
+   dict(k="emoji", ch="🦇", x=270, y=490, size=190, at="l:1", until="l:2", anim=["pop", "wobble"]),
+   dict(k="emoji", ch="📵", x=130, y=490, size=120, at="w:phone", until="l:3", anim=["pop", "shake"]),
+   dict(k="emoji", ch="⏰", x=270, y=490, size=120, at="w:clock", until="l:3", anim=["pop", "shake"]),
+   dict(k="emoji", ch="🌑", x=410, y=490, size=120, at="w:sunlight", until="l:3", anim=["pop", "shake"]),
+   dict(k="emoji", ch="🤔", x=270, y=490, size=200, at="l:3", anim=["pop", "wobble"]),
+   dict(k="stamp", text="DEAL?", y=680, size=70, color="#ffd23f", at="w:it"),
+ ], sfx=[("cash", "s"), ("boom", "w:it")]),
+ dict(bg=("#3d348b", "#140d2e"), fx=["stars"], items=[
+   dict(k="title", text="SOMEONE DID IT", y=240, size=58, color="#ffd23f", at="s"),
+   dict(k="emoji", ch="🤯", x=270, y=470, size=200, at="s", until="l:2", anim=["pop", "shake"]),
+   dict(k="emoji", ch="🧑‍🔬", x=270, y=460, size=180, at="l:2", anim=["pop", "bounce"]),
+   dict(k="pill", text="MICHEL SIFFRE, 1962", y=620, size=32, color="#7a4cff", at="w:michel"),
+   dict(k="stamp", text="2 MONTHS UNDERGROUND", y=700, size=40, color="#4cc9f0", at="w:freezing"),
+ ], sfx=[("riser", "s", 0.8)]),
+ dict(bg=("#212529", "#000000"), fx=["dots"], items=[
+   dict(k="title", text="NO SUN. NO CLOCKS.", y=240, size=54, at="s"),
+   dict(k="emoji", ch="🔦", x=270, y=470, size=190, at="s", until="l:1", anim=["pop", "wobble"]),
+   dict(k="emoji", ch="🧠", x=270, y=460, size=180, at="l:1", anim=["pop", "pulse"]),
+   dict(k="title", text="24 HRS +", y=640, size=80, color="#ff7a3b", at="w:longer"),
+ ], sfx=[("ticking", "s", 2.0)]),
+ dict(bg=("#d00000", "#370617"), fx=["speed"], items=[
+   dict(k="title", text="TIME'S UP!", y=240, size=70, color="#ffd23f", at="s"),
+   dict(k="emoji", ch="📞", x=270, y=470, size=180, at="s", until="l:2", anim=["pop", "shake"]),
+   dict(k="title", text="AUG 20?", y=470, size=110, color="#ffffff", at="l:2", until="l:3"),
+   dict(k="title", text="SEPT 14!", y=470, size=110, color="#3fd17a", at="l:3", until="l:4"),
+   dict(k="emoji", ch="😱", x=270, y=470, size=200, at="l:4", anim=["pop", "shake"]),
+   dict(k="stamp", text="LOST ~25 DAYS", y=670, size=56, color="#ffd23f", at="w:lost"),
+ ], sfx=[("alarm", "s", 1.0), ("boom", "l:3"), ("ding", "w:lost")]),
+ dict(bg=("#1b4332", "#081c15"), fx=["dots"], items=[
+   dict(k="rain", ch="💵", n=14, speed=120, size=40, at="s"),
+   dict(k="title", text="60 DAYS IN A CAVE", y=260, size=50, at="s"),
+   dict(k="title", text="FOR $1,000,000?", y=330, size=58, color="#3fd17a", at="s"),
+   dict(k="pill", text="YES", x=175, y=470, size=36, color="#2fbf71", at="s", pulse=True),
+   dict(k="pill", text="NO", x=365, y=470, size=36, color="#ff3b3b", at="s", pulse=True),
+   dict(k="pill", text="TAG WHO'D LAST", y=570, size=30, color="#ff7a3b", at="w:tag", pulse=True),
+   dict(k="pill", text="FOLLOW HYPOTHETICALLY INSANE", y=650, size=22, color="#7a4cff", at="w:tag", pulse=True),
+ ], sfx=[("cash", "w:tag")]),
+]
