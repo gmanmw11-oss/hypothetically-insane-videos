@@ -89,4 +89,6 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   `python3 ../wc_voice.py && python3 ../wc_render.py statics && python3 ../wc_render.py sheet && python3 ../wc_render.py video && python3 ../wc_render.py events && python3 ../wc_mix.py`
   Then encode with ffmpeg: `-c:v libx264 -preset slow -crf 24 -tune grain -maxrate 12M -bufsize 24M`, loudnorm I=-14. See Life #001 for the exact command.
 - **Each episode folder:** `script.py` (one VOICE entry per beat), `spec.py` (one scene per beat, SFX, MUSIC), and `captions.txt` (caption, pinned source comment, fact check).
+- **Dates:** write years as BC and AC (e.g. "79 AC"), on screen and spoken ("seventy-nine A.C.").
+- **Hook goes first:** the shocking hook line is spoken from frame 0, with the cover text on screen. The title card ("You are a ___. Place, year.") comes second.
 - **Life #001** (the fuller of Pompeii) is in `wrong-century/`. It has NOT been posted yet. Next tease: the royal food taster.

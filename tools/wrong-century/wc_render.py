@@ -220,15 +220,18 @@ def paste_center(img, ov, cx, cy, scale=1.0, alpha=1.0):
 def overlays(img, t, b, loop=False):
     d = ImageDraw.Draw(img)
     sc = SCENES[b]
-    # title card: on from frame 0, fades during beat 1
-    t1 = BEATS[1]["start"] + 0.6
-    if b == 0 or loop or t < t1 + 0.3:
-        a = 1.0 if (loop or t < t1) else max(0, 1 - (t - t1) / 0.3)
-        if a > 0:
-            text(d, W / 2, 300, EPISODE["title"][0], font(F_BLACK, 92), stroke=10, alpha=int(255 * a))
-            text(d, W / 2, 410, EPISODE["title"][1], font(F_SERIF, 66, "Black"), fill=GOLD, stroke=8, alpha=int(255 * a))
+    # hook text (matches the cover) on from frame 0, and on the loop frame
+    if sc.get("hook_text") or loop:
+        text(d, W / 2, 330, EPISODE["cover_text"], font(F_BLACK, 170), stroke=14)
+    # title card on its own beat, fades out over the first 0.3 s of the next beat
+    tb = next(i for i, x in enumerate(SCENES) if x.get("title_card"))
+    if not loop and (b == tb or (b == tb + 1 and t < BEATS[tb + 1]["start"] + 0.3)):
+        a = 1.0 if b == tb else max(0, 1 - (t - BEATS[tb + 1]["start"] + 0.08) / 0.38)
+        u = out_back((t - BEATS[tb]["start"] + 0.08) / 0.2)
+        text(d, W / 2, 300, EPISODE["title"][0], font(F_BLACK, int(92 * (0.7 + 0.3 * u))), stroke=10, alpha=int(255 * a))
+        text(d, W / 2, 410, EPISODE["title"][1], font(F_SERIF, 66, "Black"), fill=GOLD, stroke=8, alpha=int(255 * a))
     # series badge from beat 2
-    if b >= 2 and not loop and not sc.get("labels"):
+    if b >= 2 and not loop and not sc.get("labels") and t >= BEATS[2]["start"] + 0.3:
         text(d, W / 2, 230, "WRONG CENTURY  ·  LIFE " + EPISODE["number"], font(F_SERIF, 34, "Bold"), fill=(235, 220, 190), stroke=5, alpha=215)
     # odds tease chip
     if sc.get("odds_tease"):

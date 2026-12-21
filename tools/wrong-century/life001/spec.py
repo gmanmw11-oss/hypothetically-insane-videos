@@ -1,4 +1,4 @@
-# Wrong Century, Life #001 (fuller, Pompeii, 79 AD): scenes, motion and sound cues.
+# Wrong Century, Life #001 (fuller, Pompeii, 79 AC): scenes, motion and sound cues.
 # Loaded by wc_render.py, which already has wc_kit's names in scope.
 import math
 import numpy as np
@@ -6,7 +6,7 @@ from PIL import ImageDraw, ImageFilter, Image
 
 EPISODE = dict(
     number="001",
-    title=["YOU ARE A FULLER.", "POMPEII · 79 AD"],
+    title=["YOU ARE A FULLER.", "POMPEII · 79 AC"],
     cover_text="YOUR JOB.",
     odds="6/10",
     odds_note="ONLY IF YOU RAN",
@@ -410,8 +410,8 @@ def d_next(L, t, u, c):
 # ------------------------------------------------------------------ scenes (one per narration beat)
 # z = camera zoom from..to (1 = full frame), pan = (x, y) in screen px from..to, cap_y = caption height
 SCENES = [
-    dict(paint=p_vat, dyn=d_vat, z=(1.0, 1.04), captions=False),
-    dict(paint=p_vat, dyn=d_vat, z=(1.05, 1.11), pan=((0, 0), (0, 60))),
+    dict(paint=p_vat, dyn=d_vat, z=(1.0, 1.05), hook_text=True),
+    dict(paint=p_vat, dyn=d_vat, z=(1.06, 1.11), pan=((0, 0), (0, 60)), captions=False, title_card=True),
     dict(paint=p_dawn, dyn=d_dawn, z=(1.0, 1.06), pan=((-30, 0), (30, 0)), odds_tease=True),
     dict(paint=p_pots, dyn=d_dust, z=(1.02, 1.08), pan=((40, 0), (-20, 0))),
     dict(paint=p_wool, dyn=d_wool, z=(1.0, 1.08)),
@@ -423,7 +423,7 @@ SCENES = [
     dict(paint=p_choice, dyn=d_choice, z=(1.0, 1.02), labels=[("RUN", 300, "s"), ("STAY", 1240, "w:stay")], captions_y=1700),
     dict(paint=p_crowd, dyn=d_crowd, z=(1.04, 1.08), pan=((40, 0), (-40, 0))),
     dict(paint=p_surge, dyn=d_surge, z=(1.0, 1.1), shake=4),
-    dict(paint=p_today, dyn=None, z=(1.0, 1.03), labels=[("79 AD", 300, "s"), ("TODAY", 1140, "w:today")], captions_y=1700),
+    dict(paint=p_today, dyn=None, z=(1.0, 1.03), labels=[("79 AC", 300, "s"), ("TODAY", 1140, "w:today")], captions_y=1700),
     dict(paint=p_odds, dyn=d_odds, z=(1.0, 1.0), captions=False),
     dict(paint=p_next, dyn=d_next, z=(1.0, 1.06), next_title=True),
 ]

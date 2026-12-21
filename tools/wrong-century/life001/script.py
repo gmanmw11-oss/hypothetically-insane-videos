@@ -1,13 +1,13 @@
-# Wrong Century, Life #001: the fuller of Pompeii, 79 AD
+# Wrong Century, Life #001: the fuller of Pompeii, 79 AC
 # One entry per beat (scene): (text, pause_after_seconds)
 VOICE_NAME = "en-US-AndrewMultilingualNeural"
 RATE = "+12%"
 PITCH = "+12Hz"
 VOICE = [
-    ("You are a fuller. Pompeii, seventy-nine A.D.", 0.15),
-    ("Your job is standing in strangers' urine all day, and you're glad to have it.", 0.2),
+    ("Your job is standing in strangers' pee all day, and you're glad to have it.", 0.15),
+    ("You are a fuller. Pompeii, seventy-nine A.C.", 0.2),
     ("Today is different. By sunset, we'll know your odds.", 0.2),
-    ("At dawn, you collect pots of it from street corners, filled overnight by passersby.", 0.1),
+    ("At dawn, you collect pee pots from street corners, filled overnight by passersby.", 0.1),
     ("Its ammonia strips the grease from raw wool.", 0.1),
     ("And the emperor taxes it.", 0.25),
     ("So why glad? Clean wool means steady pay, a guild, and a roof.", 0.2),
