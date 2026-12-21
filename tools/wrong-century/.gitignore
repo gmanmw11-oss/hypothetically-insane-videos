@@ -1,0 +1,10 @@
+*/audio/
+*/statics/
+*/video_silent.mp4
+*/segs.txt
+*/sheet.jpg
+*/cover.jpg
+*/events.json
+*/statics.log
+*/render.py
+__pycache__/

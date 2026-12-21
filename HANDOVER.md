@@ -76,3 +76,17 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Openers with a real surprising fact or a dare work. "What if you were a cat?" style openers flopped.
 - **Quiz Universe bio (TikTok):** "🪐 Find the odd emoji, brain teasers & quizzes 🧠 New puzzle every day 👇"
 - **Money:** YouTube Partner Program needs 1k subs plus 10M Shorts views in 90 days, or 4k watch hours; the early fan-funding tier needs 500 subs plus 3M Shorts views. Long "full story" compilations help with the watch hours. Instagram is optional extra reach.
+
+## Wrong Century (new brand: ancient daily-life POV shorts)
+- **Format:** second person and present tense. Title card at 0s ("You are a ___. Place, year."), then one day, one crisis, a two-option choice, and the **odds stamp** ("YOUR ODDS: X/10" on a parchment card, with the same stamp sound every time). Ends with a "Next life:" tease and a frame that loops back to frame 0.
+- **Engine:** `tools/wrong-century/` (separate from hi-engine2, with its own dark cinematic painted-silhouette style).
+  - `wc_voice.py`: edge-tts, same narrator rule (Andrew, +12%, +12Hz). One clip per beat.
+  - `wc_kit.py`: painting kit (canvas, masks, Vesuvius, rooftops, figures, pots, cobbles).
+  - `wc_render.py`: modes `statics`, `sheet`, `video`, `cover`, `events`.
+  - `wc_mix.py`: synthesized score (calm, silence, dread, low, eerie), SFX, and the signature odds "stamp" sound.
+  - Font: Cinzel (OFL) in `tools/wrong-century/fonts/`.
+- **Build an episode** (run inside its folder, e.g. `tools/wrong-century/life001`):
+  `python3 ../wc_voice.py && python3 ../wc_render.py statics && python3 ../wc_render.py sheet && python3 ../wc_render.py video && python3 ../wc_render.py events && python3 ../wc_mix.py`
+  Then encode with ffmpeg: `-c:v libx264 -preset slow -crf 24 -tune grain -maxrate 12M -bufsize 24M`, loudnorm I=-14. See Life #001 for the exact command.
+- **Each episode folder:** `script.py` (one VOICE entry per beat), `spec.py` (one scene per beat, SFX, MUSIC), and `captions.txt` (caption, pinned source comment, fact check).
+- **Life #001** (the fuller of Pompeii) is in `wrong-century/`. It has NOT been posted yet. Next tease: the royal food taster.
