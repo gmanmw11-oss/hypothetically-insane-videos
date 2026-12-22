@@ -60,11 +60,11 @@ SCENES = [
    dict(k="stamp", text="ONE JUST FOR YOU", y=700, size=52, color="#7a2cff", at="w:just"),
  ], sfx=[("riser", "s", 1.0)]),
  dict(bg=("#a5d8ff", "#4c6ef5"), fx=["speed"], items=[
-   dict(k="emoji", ch=EL, x=270, y=450, size=200, at="s", anim=["pop", "bounce"]),
-   dict(k="pill", text="NEXT UP: PENGUIN", y=280, size=34, color="#1d1a2b", at="w:penguin", pulse=True),
-   dict(k="pill", text="FOLLOW HYPOTHETICALLY INSANE", y=340, size=24, color="#7a4cff", at="w:follow", pulse=True, sfx="ding"),
-   dict(k="pill", text="YES", x=175, y=640, size=38, color="#2fbf71", at="w:yes", pulse=True),
-   dict(k="pill", text="NO", x=365, y=640, size=38, color="#ff3b3b", at="w:yes+0.35", pulse=True),
-   dict(k="X", x=270, y=450, r=120, at="w:remember"),
+   dict(k="emoji", ch=EL, x=270, y=480, size=180, at="s", anim=["pop", "bounce"]),
+   dict(k="pill", text="NEXT UP: PENGUIN", y=190, size=34, color="#1d1a2b", at="w:penguin", pulse=True),
+   dict(k="pill", text="FOLLOW HYPOTHETICALLY INSANE", y=250, size=24, color="#7a4cff", at="w:follow", pulse=True, sfx="ding"),
+   dict(k="pill", text="YES", x=175, y=670, size=38, color="#2fbf71", at="w:yes", pulse=True),
+   dict(k="pill", text="NO", x=365, y=670, size=38, color="#ff3b3b", at="w:yes+0.35", pulse=True),
+   dict(k="X", x=270, y=480, r=110, at="w:remember"),
  ]),
 ]
