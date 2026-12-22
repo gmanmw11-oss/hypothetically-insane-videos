@@ -1,11 +1,11 @@
 ANIMAL RACE (Hypothetically Insane) — new format for max stayed % / likes / subs
-How it's made: sim.py <course_seed> <jitter_seed> out.json (physics), search.py finds exciting races
-(lead swaps, close finish), script.py commentary lines are auto-timed to race events with fit_pauses.py.
-Build: HI_LEAD=0.0 build.sh <dir> voice ; python3 fit_pauses.py ; build.sh <dir> voice check video mix final
+How it's made: sim2.py <course_seed> <jitter_seed> race.json (physics); search2.py <from> <to> finds exciting races.
+Put race.json in the video folder and set RACE_SECS in script.py to the first finish + 1.1.
+Build: HI_LEAD=0.0 build.sh <dir> voice check video mix final
 
-01 Animal Race: who wins? (21.1s) — course 26 / jitter 3. Crow beats Penguin by 0.45s (4 lead swaps).
-Council 9/9/8.8 before 4 edits applied (bigger racers, leader crown, shorter ending, bigger labels).
-Estimates (council guesses): stayed 65-80%, likes ~1.5-2x fact videos, subs ~0.3-0.6% per view.
+01 Animal Race: who wins? (26.2s) — v2 per user: no words during the race (just "Go!"), harder course (13 spinning
+paddles, narrow gaps, bumpers), faster (gravity 2600, top speed 1300), twice as long (sim2.py, course 20 / jitter 1).
+Octopus is LAST at 14s, then beats Penguin by 0.02s. The race itself is 18.7s.
 Caption: Pick one, quick! 🐙🐧🐘🐦‍⬛ Who wins? #race #marblerace #animals #shorts #fyp
 Pinned comment: Who did you pick? 👇 The rematch comes next, so follow to see if yours gets revenge.
 NOTE: the video promises a rematch, so make race #2 next (new course, same 4 animals).

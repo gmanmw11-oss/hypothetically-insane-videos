@@ -9,7 +9,7 @@ def rf(t):
 # smoothed camera (world y at screen y=500)
 CAM = []; c = CRS["start_y"]
 for f in FR:
-    lead = max(min(p[1], FIN + 40) for p in f); c += (lead - c) * 0.12; CAM.append(c)
+    lead = max(min(p[1], FIN + 40) for p in f); c += (lead - c) * 0.2; CAM.append(c)
 def cam(t):
     if t < T0: return CRS["start_y"]
     k = int((t - T0) * 30); return CAM[max(0, min(len(CAM) - 1, k))]
@@ -28,12 +28,19 @@ def race_draw(g, t, a):
             for r_ in range(2):
                 col = (255, 255, 255, 255) if (k + r_) % 2 == 0 else (29, 26, 43, 255)
                 g.rrect(k * 30, fy + r_ * 14, k * 30 + 30, fy + r_ * 14 + 14, 0, fill=col)
-        g.text(270, fy - 26, "FINISH", 30, fill=hexc("#ffd23f"))
     for (x0, y0, x1, y1) in CRS["segs"]:
         if x0 == x1: continue
         if max(W2(y0), W2(y1)) < -60 or min(W2(y0), W2(y1)) > 1020: continue
         g.line([(x0, W2(y0)), (x1, W2(y1))], OUTL, 14)
         g.line([(x0, W2(y0)), (x1, W2(y1))], hexc("#ffd23f"), 8)
+    rt = max(0.0, t - T0)
+    for (sx, sy0, L, w, th0) in CRS.get("spins", []):
+        sy = W2(sy0)
+        if -120 < sy < 1080:
+            th = th0 + w * rt; ca, sa = math.cos(th), math.sin(th)
+            g.line([(sx - L * ca, sy - L * sa), (sx + L * ca, sy + L * sa)], OUTL, 18)
+            g.line([(sx - L * ca, sy - L * sa), (sx + L * ca, sy + L * sa)], hexc("#2fbf71"), 11)
+            g.circle(sx, sy, 10, fill=hexc("#ffffff"), outline=OUTL, w=3)
     for (px, py, pr) in CRS["pegs"]:
         sy = W2(py)
         if -50 < sy < 1010:
@@ -51,7 +58,7 @@ def race_draw(g, t, a):
         if -60 < sy < 1020:
             g.circle(x, sy, (RB + 2) * s_, fill=hexc(col), outline=OUTL, w=3)
             draw_emoji(g, ch, x, sy, 38 * s_, rot=ang, shadow=False)
-            if t < T0 + 0.8:
+            if t < T0:
                 g.text(x, sy + 30 * s_ + 16, nm, 21, fill=WHITE, shadow=False, sw=0.25)
     # live leaderboard
     if t >= T0 - 0.01:
@@ -64,12 +71,12 @@ def race_draw(g, t, a):
             g.circle(x + 14, 132, 30, fill=hexc(BALLS[i][1]), outline=OUTL, w=3)
             draw_emoji(g, BALLS[i][0], x + 14, 132, 44, shadow=False)
         li = order[0]; lx, ly = f[li][0], W2(f[li][1])
-        if -40 < ly < 1000 and (t - T0) < 15.2:
+        if -40 < ly < 1000 and (t - T0) < RACE["fins"][0] + 0.05 if False else (t - T0) < min(RACE["fins"]) + 0.05:
             draw_emoji(g, "👑", lx, ly - 52, 38, rot=math.sin(t * 6) * 8, shadow=False)
 # sfx from sim
 for k, (tl, i) in enumerate(RACE["leads"]):
     ev(T0 + tl, "pop")
-ev(T0, "whoosh")
+ev(T0, "whoosh"); ev(T0 + min(RACE["fins"]) - 3.0, "riser", 3.0)
 ev(T0 + min(x for x in RACE["fins"] if x is not None), "ding"); ev(T0 + min(x for x in RACE["fins"] if x is not None), "clap")
 SCENES = [
  dict(bg=("#ff9ac1", "#7a4cff"), fx=[], items=[
@@ -80,14 +87,13 @@ SCENES = [
  ]),
  dict(bg=("#4dabf7", "#1d3a8a"), fx=[], items=[
    dict(k="custom", fn=race_draw, at="s"),
-   dict(k="stamp", text="GO!", y=300, size=110, color="#2fbf71", at="s", until="s+0.9"),
-   dict(k="stamp", text="PHOTO FINISH!", y=300, size=60, color="#ff3b3b", at="w:photo"),
+   dict(k="emoji", ch="🏁", x=270, y=300, size=130, at="s", until="s+0.9", anim=["pop", "wobble"]),
  ]),
  dict(bg=("#ffd23f", "#ff7a3b"), fx=["confetti"], items=[
    dict(k="emoji", ch="🏆", x=270, y=300, size=120, at="s", anim=["pop", "bounce"]),
-   dict(k="emoji", ch="🐦‍⬛", x=270, y=470, size=200, at="s", anim=["pop", "wobble"]),
+   dict(k="emoji", ch="🐙", x=270, y=470, size=200, at="s", anim=["pop", "wobble"]),
    dict(k="emoji", ch="🐧", x=440, y=560, size=90, at="s+0.3", anim=["pop", "shake"]),
-   dict(k="pill", text="CROW WINS BY A BEAK!", y=200, size=40, color="#845ef7", at="s", pulse=True),
+   dict(k="pill", text="OCTOPUS WINS BY A TENTACLE!", y=200, size=36, color="#ff6b9d", at="s", pulse=True),
    dict(k="pill", text="LIKE IF YOURS WON", y=640, size=40, color="#ff3b3b", at="s+0.2", pulse=True),
    dict(k="pill", text="COMMENT IF IT GOT ROBBED", y=705, size=32, color="#1d1a2b", at="s+0.5", pulse=True),
    dict(k="pill", text="FOLLOW FOR THE REMATCH", y=765, size=28, color="#7a4cff", at="w:follow", pulse=True, sfx="ding"),
