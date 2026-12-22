@@ -8,5 +8,5 @@ VOICE = [
  [("Noon. Too hot?", .05, SAME), ("Throw mud on yourself. Free sunscreen!", .1, SAME)],
  [("Six p.m. Feel that?", .05, SAME), ("You can sense far-off rumbles through your feet.", .1, SAME)],
  [("Here's the twist!", .05, SAME), ("Scientists found elephants seem to call each other by name.", .05, SAME), ("So your friends might have a name just for you!", .15, SAME)],
- [("Next up: penguin. Follow so you don't miss it!", .05, SAME), ("Would you be an elephant? Yes or no?", .05, SAME), ("Just remember...", .15, SAME)],
+ [("Next up: penguin. Follow!", .05, SAME), ("Would you be an elephant? Yes or no?", .05, SAME), ("Just remember...", .15, SAME)],
 ]
