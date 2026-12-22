@@ -79,6 +79,11 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Build Ep 3: `HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> voice`, then `<dir>/fake_fx.sh` (adds the echo to the fake-mom line, `audio/s0_1.mp3`), then `HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> check video mix final`.
 - Captions and pinned comments are in `series/last-kid-in-town/`.
 
+## Animal Race (Hypothetically Insane, new format) — `tools/hi-shorts/race/` (see captions.txt there)
+- A physics-sim race with the series animals. Commentary is auto-timed to race events, there's a live leaderboard and a crown on the leader, and the ending says "Like if yours won".
+- Race 01 (`videos/66-animal-race-who-wins.mp4`): 21.1s. The council's guess is 65–80% stayed. It promises a rematch, so make race 02 next.
+- The user wants the highest stayed %, subscribers and likes. The council says 90% stayed is unrealistic.
+
 ## Puzzles: "Find the Odd Emoji" (`puzzles/find-the-odd-emoji/`, source `tools/hi-shorts/emoji/`)
 - **#1:** shows the answers (red circle), with 4 levels at 6s each.
 - **#2–#11:** the format I approved.
