@@ -110,7 +110,9 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Octopus (61) and Goldfish (62): the council scored 9.5/9.5/9.5 after 3 rounds. Not posted yet.
   - Crow (63) and Elephant (64) are done; the Elephant was built from the council's ">50% stayed" plan.
   - Retention rules are in `animals/captions.txt`: huge frame-1 text, loop ending, 32–40s.
-  - Next up: penguin (promised in the Elephant video).
+  - Penguin (65): 21.4s, opens "You pick the next animal!". The NEXT video must be the top-commented animal on Penguin.
+  - User rules: never say "stay till the end"; open with "you pick the next one". The user's target was 90% stayed, but the council says that's unrealistic. Go short (about 20s), with a strong frame 1.
+  - A recent episode (probably Elephant) got 55% stayed.
   - Mask/scary visuals: the user doesn't want demon faces. Keep visuals friendly.
   - Build: `HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> voice check video mix final`.
   - Cheap council: 1 subagent playing all 3 reviewers (used when credits matter).

@@ -22,4 +22,9 @@ Retention rules (council, for all future ones): frame 1 = huge 2-line text + big
 title AFTER hook; tease <2s and must match the payoff; visual change every 1.5-2s; one fact per block;
 follow ask before the question; end on a line that loops into the first line; 32-40s.
 
-Next: penguin (promised in the Elephant video).
+65 Penguin (21.4s): opens "You pick the next animal!" No "stay till the end" (user rule). Council 8.8/9/9.4 before its 4 edits
+(est. 55-70% stayed; 90% is not realistic per council). Must actually make the top-commented animal next.
+Caption: You pick the next animal! 🐧 Comment yours, top comment gets made #penguin #animalfacts #shorts
+Pinned comment: Top comment = the next Animal for a Day 🐧👉 What should it be? 👇
+
+Data: a recent episode (assumed Elephant) got 55% stayed. Compare its first-3s retention with Penguin's.
