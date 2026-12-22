@@ -25,7 +25,7 @@ async def take(gid,items):   # items: consecutive lines by one speaker, spoken i
     assert sum(n)==len(w),(text,[q["w"] for q in w])
     out={};k=0
     for (i,_,t),c in zip(items,n):
-        q=w[k:k+c];s=max(0,q[0]["s"]-.06) if k else 0;nx=w[k+c]["s"]-.06 if k+c<len(w) else D;e=min(nx,q[-1]["e"]+.12);k+=c
+        q=w[k:k+c];s=max(0,q[0]["s"]-.06) if k else 0;nx=w[k+c]["s"]-.06 if k+c<len(w) else D;e=min(nx,q[-1]["e"]+.1);k+=c
         f=f"audio/l{i}.wav";subprocess.run(["ffmpeg","-y","-loglevel","error","-i",p,"-ss",str(s),"-to",str(e),"-ar","48000","-ac","1",f],check=True)
         out[i]=dict(text=t,file=f,words=[dict(w=z["w"],s=z["s"]-s,e=z["e"]-s) for z in q],dur=e-s,who=who)
     return out
@@ -41,7 +41,7 @@ async def main():
     scenes=[[]];flat=[];t=.05;k=0
     for l in LINES:
         if not l:scenes.append([]);continue
-        x=r[k];k+=1;l=(l[0],l[1],l[2]*.35 if l[2]<=.15 else l[2]*.8);x["pause"]=l[2];scenes[-1].append(x)
+        x=r[k];k+=1;l=(l[0],l[1],l[2]*.2 if l[2]<=.15 else l[2]*.7);x["pause"]=l[2];scenes[-1].append(x)
         flat.append(dict(s=t,e=t+x["dur"],who=x["who"],text=x["text"],words=[[q["w"],t+q["s"],t+q["e"]] for q in x["words"]]));print(k-1,round(t,2),x["text"]);t+=x["dur"]+l[2]
     json.dump(scenes,open("audio/lines.json","w"));json.dump(dict(total=t+.3,lines=flat),open("timing.json","w"));print("total",t+.3)
 asyncio.run(main())

@@ -1,6 +1,6 @@
-TEEN = dict(voice="en-US-BrianMultilingualNeural", rate="+34%", pitch="+32Hz")   # Theo as a teen: natural voice, light pitch lift only
-MOM = dict(voice="en-US-AriaNeural", rate="+8%", pitch="-4Hz")
-MACH = dict(voice="en-US-ChristopherNeural", rate="-10%", pitch="-22Hz")
+TEEN = dict(voice="en-US-BrianMultilingualNeural", rate="+60%", pitch="+32Hz")   # Theo as a teen: natural voice, light pitch lift only
+MOM = dict(voice="en-US-AriaNeural", rate="+18%", pitch="-4Hz")
+MACH = dict(voice="en-US-ChristopherNeural", rate="+5%", pitch="-22Hz")
 MAYOR = dict(voice="en-US-GuyNeural", rate="+25%", pitch="+6Hz")
 # (who, text, pause); scenes separated by None. n = Theo narrating, theo = Theo talking in the scene
 LINES = [("n","In this town, it's illegal to be the tallest person.",.08),("n","Every night at eight, the tallest one gets taken.",.25),None,

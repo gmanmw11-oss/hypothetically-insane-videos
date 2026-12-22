@@ -14,3 +14,5 @@ ep01-tallest-first-person.mp4: has an original synth track built in.
 TEEN VERSION (newest: natural teen voice, Theo turns 13). Same caption, pinned comment and title.
 ep01-tallest-teen-no-music.mp4: add "Numbers" by TEMPOREX in the app, about 15-20% volume.
 ep01-tallest-teen.mp4: original synth track built in.
+
+FASTER TEEN VERSION (newest): ep01-tallest-teen-fast-no-music.mp4 / ep01-tallest-teen-fast.mp4. Same caption, comment and title.
