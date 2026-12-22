@@ -22,7 +22,7 @@ def groan(d,a=.09):
 C=json.load(open("cues.json"))
 def swell(d=1.6,a=.12):
   u=np.arange(int(S*d))/S;x=np.convolve(rng.normal(size=len(u)),np.ones(25)/25,'same');return a*3*x*(u/d)**3
-add(0.02,boom(.3,1.5));add(C['cut']-1.6,swell());add(C['cut'],boom(.6,2.6))
+add(0.02,boom(.3,1.5));add(C['ph'],tick(500,.12));add(C['ph']+2.05,tick(500,.12));add(C['cut']-1.6,swell());add(C['cut'],boom(.6,2.6))
 for k in('split','two','g1','sixty'):add(C[k],tick())
 add(C['g1']+.35,tick(1100));add(C['stamp'],boom(.35,1));add(C['two'],boom(.32,1.2));add(C['load'],boom(.22,1))
 add(C['bent']-.15,groan(1.2,.12));add(C['slid'],boom(.5,1.6));add(C['tone'],boom(.35,1.4));add(C['c9']-.9,swell(.9,.08))

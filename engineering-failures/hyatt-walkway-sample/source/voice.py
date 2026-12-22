@@ -6,7 +6,7 @@ L=["One of these designs killed 114 people. The difference is almost invisible."
 "This is what was supposed to hold them up. One long steel rod, running through both walkways. Picture two people on one rope. Each grip only holds one person.",
 "But rods that long were awkward to build. So each one became two.",
 "Now the lower person is hanging from the upper person's ankles. Nobody got heavier. But that top grip is holding double.",
-"In the hotel, that grip was a nut and washer under a hollow steel beam. With double the load pressing down, the steel bent open, and the beam slid right off the rod.",
+"In the hotel, that grip was a nut and washer under a hollow steel beam. With double the load pressing down, the steel bent open, and the beam slid right off the rod. This is the real beam, photographed by investigators.",
 "The original design had only about 60 percent of the strength the code called for. As built, it failed at just 31 percent.",
 "114 people never came home. Two engineers lost their Missouri licenses. When a small change moves the load, someone has to ask where it went.",
 "Next: a New York skyscraper, already full of people, with a flaw almost nobody was told about."]
@@ -26,7 +26,7 @@ async def one_(i,t):
 async def main():
   t=0.0;out=[]
   W=await asyncio.gather(*[one(i,s) for i,s in enumerate(L)])
-  gaps=[.6,.3,2.0,.3,1.1,1.0,.6,1.5,.6,0]
+  gaps=[.6,.3,1.7,.3,1.1,1.0,.6,1.5,.6,0]
   for i,s in enumerate(L):
     w=W[i]
     subprocess.run(["ffmpeg","-y","-v","error","-i",f"v{i}.mp3","-ar","48000","-ac","1",f"v{i}.wav"],check=True)

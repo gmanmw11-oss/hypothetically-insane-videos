@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id=c width=1920 height=1080></canvas><script src="timing.js"></script><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id=c width=1920 height=1080></canvas><script src="timing.js"></script><script src="photos.js"></script><script>
 const C=document.getElementById('c'),g=C.getContext('2d');const TAU=Math.PI*2;
 const BG='#0e1b2c',INK='#e9e4d6',DIM='#7f91a6',STEEL='#b9c4cf',DK='#263a52',AMB='#ffb52e',RED='#ff5340';
 const cl=x=>Math.max(0,Math.min(1,x)),E=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},P=(t,a,d=.6)=>E((t-a)/d),L=(a,b,k)=>a+(b-a)*k;
@@ -107,16 +107,16 @@ function tower(t,k){const q=g.createLinearGradient(0,0,0,1080);q.addColorStop(0,
  {const q=g.createLinearGradient(0,0,1300,0);q.addColorStop(0,'rgba(12,16,34,.92)');q.addColorStop(.75,'rgba(12,16,34,.7)');q.addColorStop(1,'rgba(12,16,34,0)');R(0,0,1300,1080,q)}const n=w(9,'already')-.1,f=w(9,'flaw')-.1;T('Next case',130,400,52,AMB,700);T('A New York skyscraper',130,506,92,INK,800);al(P(t,n,.3),()=>T('already full of people',130,612,92,INK,800));al(P(t,f,.3),()=>T('with a hidden flaw',130,718,92,AMB,800));}
 const w=W_,A={load:w(6,'double')-.1,bent:w(6,'bent')-.1,slid:w(6,'slid')-.15,nut:w(6,'nut')-.1,beam:w(6,'hollow')-.1};
 const B={sixty:w(7,'60')-.05,built:w(7,'As'),tone:w(7,'31')-.3};
-const c1=S_(1)-.12,cut=w(2,'fall')+.6,c3=S_(3)-.15,rp1=w(3,'Picture')-.1,c4=S_(4)-.12,rp2=S_(5)-.1,cmp=w(5,'But')-.1,c6=S_(6)-.12,c7=S_(7)-.12,c8=S_(8)-.12,c9=S_(9)-.2;
-window.CUES={cut,split:w(4,'each'),two:w(5,'double'),load:A.load,bent:A.bent,slid:A.slid,sixty:B.sixty,tone:B.tone,g1:w(3,'Each'),stamp:w(4,'became'),c1,c9,rp1,rp2,end:E_(9)+1};
+const c1=S_(1)-.12,cut=w(2,'fall')+.85,c3=S_(3)-.15,rp1=w(3,'Picture')-.1,c4=S_(4)-.12,rp2=S_(5)-.1,cmp=w(5,'But')-.1,c6=S_(6)-.12,c7=S_(7)-.12,ph=w(6,'This')-.15,c8=S_(8)-.12,c9=S_(9)-.2;
+window.CUES={ph,cut,split:w(4,'each'),two:w(5,'double'),load:A.load,bent:A.bent,slid:A.slid,sixty:B.sixty,tone:B.tone,g1:w(3,'Each'),stamp:w(4,'became'),c1,c9,rp1,rp2,end:E_(9)+1};
 function pan(t,a,f,v=.012){const z=1.0+(t-a)*v;g.save();g.translate(960,540);g.scale(z,z);g.translate(-960,-540);f();g.restore()}
 window.draw=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
  if(t<c1){bg();pan(t,0,()=>{[[0,0],[1,960]].forEach(([m,x])=>{g.save();g.translate(x,0);g.scale(.88,.88);g.translate(-415,190);HI=P(t,w(0,'difference')-.05,.01)?AMB:INK;asm({split:m});HI=AMB;if(m)for(const x of [690,1230])ring(x+(x<900?18:-18),U+26,78,AMB,P(t,w(0,'difference')-.05,.35),7);g.restore()});ln(960,170,960,1050,'#38506b',4)},.014);
   al(P(t,.3,.2),()=>{T('114 people killed',960,112,96,INK,800,'center')})}
- else if(t<cut){const d=Math.max(0,t-(cut-.55));const dz=w(1,'Dozens')-.12,sv=w(2,'7:05')-.3,k=cl((t-c1-.2)/(w(1,'Dozens')-c1-.5)),kk=0;
+ else if(t<cut){const d=Math.max(0,t-(cut-1));const dz=w(1,'Dozens')-.12,sv=w(2,'7:05')-.3,k=cl((t-c1-.2)/(w(1,'Dozens')-c1-.5)),kk=0;
   if(t<dz)lobby(t,{z:L(1.75,1.03,k)+(t-c1)*.004,fx:L(1180,960,k),fy:L(760,480,k)});
   else if(t<sv)lobby(t,{z:2.05,fx:L(620,1200,(t-dz)/(sv-dz)),fy:L(585,520,(t-dz)/(sv-dz))});
-  else lobby(t,{z:1.03+(t-sv)*.02,drop:250*d*d});
+  else lobby(t,{z:1.03+(t-sv)*.02,drop:88*Math.pow(d,1.7)});
   al(P(t,c1+.15,.3)*(1-P(t,w(1,'Dozens')-.2,.3)),()=>{R(90,405,700,170,'rgba(20,12,10,.93)');R(90,405,10,170,AMB);T('July 17, 1981',132,484,76,INK,800);T('Hyatt Regency, Kansas City',132,546,44,'#e2d6c3',500)});
   al(P(t,w(2,'7:05')-.1,.2),()=>{R(90,415,470,130,'rgba(20,12,10,.93)');R(90,415,10,130,RED);T('7:05 p.m.',132,509,80,INK,800)})}
  else if(t<c3)R(0,0,1920,1080,'#040609');
@@ -130,6 +130,13 @@ window.draw=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
   R(0,0,1920,1080,PAPER);for(const m of [0,1]){g.save();g.beginPath();g.rect(m*960,0,960,1080);g.clip();g.translate(m*960+480-960,0);rope(t,m,{r:P(t,cmp+.1,.35)});g.restore();}
   ln(960,0,960,1080,PI,8);T('As designed',60,110,60,PI,800);T('As built',1020,110,60,PI,800);{const k=P(t,cmp+.1,.2);g.save();g.translate(745,250);g.globalAlpha=k;rr(-105,-85,210,170,24,AMB);T('1×',0,43,120,PI,800,'center');g.restore()};{const k=P(t,w(5,'double')-.3,.2);if(k>0){g.save();g.translate(1700,250);g.scale(1.25+.5*(1-k),1.25+.5*(1-k));g.globalAlpha=k;rr(-130,-105,260,210,26,RED);T('2×',0,54,150,'#fff',800,'center');g.restore()}}}
  else if(t<c6+1.15){bg();const k=E((t-c6)/1.15),z=L(1.1,7,k*k);g.save();g.translate(960,540);g.scale(z,z);g.translate(-L(960,690,E(k*1.6)),-L(520,U+40,E(k*1.6)));asm({split:1});ring(690,U+52,40,AMB,P(t,c6,.3),5);g.restore()}
+ else if(t>=ph&&t<c7){R(0,0,1920,1080,'#0a0d12');const k=t-ph;const fit=(im,x,y,w,h,z)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const q=Math.max(w/im.width,h/im.height)*z;g.drawImage(im,x+w/2-im.width*q/2,y+h/2-im.height*q/2,im.width*q,im.height*q);g.restore();g.strokeStyle='#e9e4d6';g.lineWidth=5;g.strokeRect(x,y,w,h)};
+  const m=P(t,ph+1.75,.45),bw=L(1740,900,m),z=1.02+k*.022;fit(PB,90,70,bw,840,z);
+  {const q=Math.max(bw/PB.width,840/PB.height)*z,X=u=>90+bw/2+(u-.5)*PB.width*q,Y=u=>490+(u-.5)*PB.height*q,a=P(t,ph+.45,.45);if(a>0){g.strokeStyle=RED;g.lineWidth=9;g.beginPath();g.ellipse(X(.461),Y(.592),PB.width*q*.125,PB.width*q*.085,0,-Math.PI/2,-Math.PI/2+TAU*a);g.stroke();
+   al(P(t,ph+.7,.25),()=>{const lx=X(.461)+PB.width*q*.125,ly=Y(.592);rr(lx+22,ly-42,250,84,12,RED);T('Torn here',lx+147,ly+17,48,'#fff',800,'center')})}}
+  al(P(t,ph+2.05,.3),()=>fit(PN,1060,70,770,600,1.02+k*.018));
+  T('The real beam, torn open',90,980,54,INK,800);al(P(t,ph+2.05,.3),()=>T('A real nut, its washer bent',1060,742,54,INK,800));
+  T('Photos: National Bureau of Standards, BSS 143, figures 5.8 and 5.13',90,1034,30,'#b8c4d0',500)}
  else if(t<c7){pan(t,c6+1.15,()=>closeup(t,A),.012)}
  else if(t<c8)gauge(t,B);
  else if(t<c9){lobby(t,{people:0,decks:0,z:1.05+(t-c8)*.012});R(0,0,1920,1080,'rgba(8,10,18,.66)');
