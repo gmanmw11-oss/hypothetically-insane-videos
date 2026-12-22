@@ -5,3 +5,6 @@ Copy an episode folder to a scratch dir, then:
 3. `python3 mix.py` makes audio/mix.wav
 4. `node render.cjs sheet 0 1` makes check frames; `node render.cjs video P 4` for P=0..3 makes part0-3.mp4
 5. Join the parts and add the audio with ffmpeg (loudnorm I=-14).
+
+02-tallest-first-person: Theo narrates (AnaNeural +68%, +32Hz). voice_run.py also writes timing.json.
+`python3 mix.py nomusic` makes audio/mix_nomusic.wav (voices + effects only).
