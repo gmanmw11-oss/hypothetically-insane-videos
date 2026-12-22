@@ -108,7 +108,10 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
     - A "Next up: <animal>" line before the follow ask.
     - 40–50s total.
   - Octopus (61) and Goldfish (62): the council scored 9.5/9.5/9.5 after 3 rounds. Not posted yet.
-  - Next up: crow (promised in the Goldfish video), then elephant and penguin. Verify facts first.
+  - Crow (63) and Elephant (64) are done; the Elephant was built from the council's ">50% stayed" plan.
+  - Retention rules are in `animals/captions.txt`: huge frame-1 text, loop ending, 32–40s.
+  - Next up: penguin (promised in the Elephant video).
+  - Mask/scary visuals: the user doesn't want demon faces. Keep visuals friendly.
   - Build: `HI_LEAD=0.0 bash /home/user/hi-engine2/build.sh <dir> voice check video mix final`.
   - Cheap council: 1 subagent playing all 3 reviewers (used when credits matter).
 - **Quiz Universe bio (TikTok):** "🪐 Find the odd emoji, brain teasers & quizzes 🧠 New puzzle every day 👇"
