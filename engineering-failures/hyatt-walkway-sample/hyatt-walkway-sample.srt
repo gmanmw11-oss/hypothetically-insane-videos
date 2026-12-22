@@ -1,123 +1,127 @@
 1
-00:00:00,600 --> 00:00:03,162
-July 17th, 1981.
+00:00:00,100 --> 00:00:03,131
+One of these designs killed 114 people.
 
 2
-00:00:03,182 --> 00:00:05,530
-A packed hotel lobby in Kansas City.
+00:00:03,151 --> 00:00:04,936
+The difference is almost invisible.
 
 3
-00:00:05,550 --> 00:00:07,561
-Above the crowd hang two walkways,
+00:00:05,486 --> 00:00:08,048
+July 17th, 1981.
 
 4
-00:00:07,581 --> 00:00:09,041
-one directly over the other.
+00:00:08,068 --> 00:00:10,728
+A dance at the Hyatt Regency in Kansas City.
 
 5
-00:00:09,341 --> 00:00:12,072
-At 7:05 p.m., both come down.
+00:00:10,748 --> 00:00:12,976
+About 1,600 people.
 
 6
-00:00:12,092 --> 00:00:13,900
-114 people die.
+00:00:12,996 --> 00:00:15,117
+Dozens are watching from the walkways above.
 
 7
-00:00:15,150 --> 00:00:17,522
-And it traces back to a change so small,
+00:00:15,367 --> 00:00:18,305
+At 7:05 p.m., two of those walkways fall.
 
 8
-00:00:17,542 --> 00:00:19,038
-it barely shows on the drawing.
+00:00:20,255 --> 00:00:22,313
+This is what was supposed to hold them up.
 
 9
-00:00:19,488 --> 00:00:21,920
-In the original design, long steel rods ran
+00:00:22,333 --> 00:00:25,353
+One long steel rod, running through both walkways.
 
 10
-00:00:21,940 --> 00:00:24,611
-from the ceiling, down through both walkways.
+00:00:25,373 --> 00:00:27,361
+Picture two people on one rope.
 
 11
-00:00:24,631 --> 00:00:26,992
-Each walkway held on to the rod separately.
+00:00:27,381 --> 00:00:29,298
+Each grip only holds one person.
 
 12
-00:00:27,292 --> 00:00:29,362
+00:00:29,548 --> 00:00:31,617
 But rods that long were awkward to build.
 
 13
-00:00:29,382 --> 00:00:31,080
-So each one was split in two.
+00:00:31,637 --> 00:00:32,977
+So each one became two.
 
 14
-00:00:31,100 --> 00:00:33,520
-One rod from the ceiling to the upper walkway.
+00:00:34,027 --> 00:00:36,122
+Now the lower person is hanging from the upper
 
 15
-00:00:33,540 --> 00:00:35,926
-A second, from the upper walkway to the lower.
+00:00:36,142 --> 00:00:37,370
+person's ankles.
 
 16
-00:00:36,276 --> 00:00:37,829
-It looks almost the same.
+00:00:37,390 --> 00:00:38,837
+Nobody got heavier.
 
 17
-00:00:37,849 --> 00:00:38,515
-It isn't.
+00:00:38,857 --> 00:00:40,641
+But that top grip is holding double.
 
 18
-00:00:38,965 --> 00:00:40,868
-Now the lower walkway hangs from the upper
+00:00:41,591 --> 00:00:44,264
+In the hotel, that grip was a nut and washer
 
 19
-00:00:40,888 --> 00:00:41,407
-one.
+00:00:44,284 --> 00:00:45,872
+under a hollow steel beam.
 
 20
-00:00:41,427 --> 00:00:43,751
-So this single connection carries both.
+00:00:45,892 --> 00:00:47,603
+With double the load pressing down,
 
 21
-00:00:43,771 --> 00:00:44,702
-Double the load.
+00:00:47,623 --> 00:00:49,887
+the steel bent open, and the beam slid right
 
 22
-00:00:45,252 --> 00:00:47,514
-The nut was pulling on a hollow steel beam.
+00:00:49,907 --> 00:00:50,670
+off the rod.
 
 23
-00:00:47,534 --> 00:00:49,786
-The steel bent open, and the rod tore straight
+00:00:51,220 --> 00:00:53,844
+The original design had only about 60 percent
 
 24
-00:00:49,806 --> 00:00:50,280
-through.
+00:00:53,864 --> 00:00:55,753
+of the strength the code called for.
 
 25
-00:00:50,830 --> 00:00:52,143
-Here's the worst part.
+00:00:55,773 --> 00:00:58,291
+As built, it failed at just 31 percent.
 
 26
-00:00:52,163 --> 00:00:54,534
-Investigators found even the original design
+00:00:59,741 --> 00:01:02,303
+114 people never came home.
 
 27
-00:00:54,554 --> 00:00:56,878
-had only about 60 percent of the strength the
+00:01:02,323 --> 00:01:04,899
+Two engineers lost their Missouri licenses.
 
 28
-00:00:56,898 --> 00:00:58,346
-building code called for.
+00:01:04,919 --> 00:01:06,738
+When a small change moves the load,
 
 29
-00:00:58,796 --> 00:01:00,325
-It was already too weak.
+00:01:06,758 --> 00:01:08,266
+someone has to ask where it went.
 
 30
-00:01:00,345 --> 00:01:01,887
-The change made it deadly.
+00:01:08,816 --> 00:01:11,885
+Next: a New York skyscraper, already full of
 
 31
-00:01:01,907 --> 00:01:03,415
-And nobody caught it in time.
+00:01:11,905 --> 00:01:14,337
+people, with a flaw almost nobody was told
+
+32
+00:01:14,357 --> 00:01:14,832
+about.

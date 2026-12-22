@@ -1,15 +1,15 @@
 import certifi; certifi.where=lambda:"/root/.ccr/ca-bundle.crt"
 import asyncio,json,os,subprocess,edge_tts
-L=["July 17th, 1981. A packed hotel lobby in Kansas City. Above the crowd hang two walkways, one directly over the other.",
-"At 7:05 p.m., both come down. 114 people die.",
-"And it traces back to a change so small, it barely shows on the drawing.",
-"In the original design, long steel rods ran from the ceiling, down through both walkways. Each walkway held on to the rod separately.",
-"But rods that long were awkward to build. So each one was split in two. One rod from the ceiling to the upper walkway. A second, from the upper walkway to the lower.",
-"It looks almost the same. It isn't.",
-"Now the lower walkway hangs from the upper one. So this single connection carries both. Double the load.",
-"The nut was pulling on a hollow steel beam. The steel bent open, and the rod tore straight through.",
-"Here's the worst part. Investigators found even the original design had only about 60 percent of the strength the building code called for.",
-"It was already too weak. The change made it deadly. And nobody caught it in time."]
+L=["One of these designs killed 114 people. The difference is almost invisible.",
+"July 17th, 1981. A dance at the Hyatt Regency in Kansas City. About 1,600 people. Dozens are watching from the walkways above.",
+"At 7:05 p.m., two of those walkways fall.",
+"This is what was supposed to hold them up. One long steel rod, running through both walkways. Picture two people on one rope. Each grip only holds one person.",
+"But rods that long were awkward to build. So each one became two.",
+"Now the lower person is hanging from the upper person's ankles. Nobody got heavier. But that top grip is holding double.",
+"In the hotel, that grip was a nut and washer under a hollow steel beam. With double the load pressing down, the steel bent open, and the beam slid right off the rod.",
+"The original design had only about 60 percent of the strength the code called for. As built, it failed at just 31 percent.",
+"114 people never came home. Two engineers lost their Missouri licenses. When a small change moves the load, someone has to ask where it went.",
+"Next: a New York skyscraper, already full of people, with a flaw almost nobody was told about."]
 SEM=asyncio.Semaphore(4)
 async def one(i,t):
  async with SEM:
@@ -24,9 +24,9 @@ async def one_(i,t):
     elif c["type"]=="WordBoundary":words.append([c["offset"]/1e7,(c["offset"]+c["duration"])/1e7,c["text"]])
   open(f"v{i}.mp3","wb").write(a);return words
 async def main():
-  t=0.5;out=[]
+  t=0.0;out=[]
   W=await asyncio.gather(*[one(i,s) for i,s in enumerate(L)])
-  gaps=[.35,1.3,.5,.35,.4,.5,.6,.6,.5,0]
+  gaps=[.6,.3,2.0,.3,1.1,1.0,.6,1.5,.6,0]
   for i,s in enumerate(L):
     w=W[i]
     subprocess.run(["ffmpeg","-y","-v","error","-i",f"v{i}.mp3","-ar","48000","-ac","1",f"v{i}.wav"],check=True)
@@ -35,5 +35,5 @@ async def main():
     t+=end+gaps[i]
   json.dump(out,open("timing.json","w"),indent=0)
   for o in out:print(o["start"],o["end"],o["text"][:50])
-  for i in (1,4,6,7,8,9): print(i,[(w[0],w[2]) for w in out[i]["words"]])
+  for i in []: print(i,[(w[0],w[2]) for w in out[i]["words"]])
 asyncio.run(main())
