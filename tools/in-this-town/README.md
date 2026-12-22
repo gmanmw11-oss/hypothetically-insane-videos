@@ -8,3 +8,6 @@ Copy an episode folder to a scratch dir, then:
 
 02-tallest-first-person: Theo narrates (AnaNeural +68%, +32Hz). voice_run.py also writes timing.json.
 `python3 mix.py nomusic` makes audio/mix_nomusic.wav (voices + effects only).
+
+03-tallest-teen: Theo = BrianMultilingualNeural +34%, +32Hz. Lines by the same speaker are recorded in one take, then split.
+Order: voice_run.py, events.py (sound timings), mix.py, render.cjs.
