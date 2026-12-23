@@ -18,3 +18,5 @@ ep01-tallest-teen.mp4: original synth track built in.
 FASTER TEEN VERSION (newest): ep01-tallest-teen-fast-no-music.mp4 / ep01-tallest-teen-fast.mp4. Same caption, comment and title.
 
 NEW LOOK VERSION (newest): ep01-tallest-new-look-no-music.mp4 / ep01-tallest-new-look.mp4. Same caption, comment and title.
+
+NEW VOICE VERSION (newest): ep01-tallest-new-voice-no-music.mp4 / ep01-tallest-new-voice.mp4. Same caption, comment and title.

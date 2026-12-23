@@ -1,6 +1,6 @@
 import ssl,os,json,asyncio,subprocess,edge_tts,edge_tts.communicate as c
 c._SSL_CTX=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
-exec(open("script.py").read());V=dict(n=TEEN,theo=TEEN,mom=MOM,mach=MACH,mayor=MAYOR)
+exec(open("script.py").read());V=dict(n=TEEN,theo=SHOUT,mom=MOM,mach=MACH,mayor=MAYOR)
 sem=asyncio.Semaphore(3)
 import re
 def dur(p):return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))

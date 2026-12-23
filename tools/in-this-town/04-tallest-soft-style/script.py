@@ -1,4 +1,5 @@
-TEEN = dict(voice="en-US-BrianMultilingualNeural", rate="+60%", pitch="+32Hz")   # Theo as a teen: natural voice, light pitch lift only
+TEEN = dict(voice="en-US-AndrewNeural", rate="+44%", pitch="+66Hz")   # livelier stock voice at teen pitch
+SHOUT = dict(voice="en-US-AndrewNeural", rate="+35%", pitch="+105Hz")  # lines Theo says out loud in the scene
 MOM = dict(voice="en-US-AriaNeural", rate="+18%", pitch="-4Hz")
 MACH = dict(voice="en-US-ChristopherNeural", rate="+5%", pitch="-22Hz")
 MAYOR = dict(voice="en-US-GuyNeural", rate="+25%", pitch="+6Hz")
