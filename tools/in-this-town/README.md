@@ -6,12 +6,12 @@ Copy an episode folder to a scratch dir, then:
 4. `node render.cjs sheet 0 1` makes check frames; `node render.cjs video P 4` for P=0..3 makes part0-3.mp4
 5. Join the parts and add the audio with ffmpeg (loudnorm I=-14).
 
-02-tallest-first-person: Theo narrates (AnaNeural +68%, +32Hz). voice_run.py also writes timing.json.
+02-tallest-first-person: Noah narrates (AnaNeural +68%, +32Hz). voice_run.py also writes timing.json.
 `python3 mix.py nomusic` makes audio/mix_nomusic.wav (voices + effects only).
 
-03-tallest-teen: Theo = BrianMultilingualNeural +60% (first version was +34%), +32Hz. Lines by the same speaker are recorded in one take, then split.
+03-tallest-teen: Noah = BrianMultilingualNeural +60% (first version was +34%), +32Hz. Lines by the same speaker are recorded in one take, then split.
 Order: voice_run.py, events.py (sound timings), mix.py, render.cjs.
 
 04-tallest-soft-style: rounder characters, dot-eye faces, blurred backgrounds, pitched-roof houses, party lights, one lowercase word at a time.
 Extra step: `bash master.sh` after mix.py makes audio/fin*.wav (brighter, even level). Needs `npm i @fontsource/fredoka`.
-Voice in 04: stock AndrewNeural +44%, +66Hz (Theo speaking in the scene: +35%, +105Hz).
+Voice in 04: stock AndrewNeural +44%, +66Hz (Noah speaking in the scene: +35%, +105Hz).
