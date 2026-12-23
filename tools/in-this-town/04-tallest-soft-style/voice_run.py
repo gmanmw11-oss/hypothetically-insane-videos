@@ -4,6 +4,28 @@ exec(open("script.py").read());V=dict(n=TEEN,theo=SHOUT,mom=MOM,mach=MACH,mayor=
 sem=asyncio.Semaphore(3)
 import re
 def dur(p):return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
+def tighten(f,words,keep=.045):   # cut silences inside a line down to `keep` seconds; returns (words,duration)
+    import wave,numpy as np
+    w=wave.open(f);sr=w.getframerate();x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float);w.close()
+    n=int(.01*sr);m=len(x)//n;e=np.sqrt((x[:m*n].reshape(m,n)**2).mean(1));q=e<e.max()*.035
+    cuts=[];i=0
+    while i<m:
+        if q[i]:
+            j=i
+            while j<m and q[j]:j+=1
+            k=.01 if i==0 else (.05 if j==m else keep)
+            if (j-i)*.01>k+.02:h=k/2;cuts.append((i*.01+h if i else 0,j*.01-h if j<m else m*.01-0) if 0<i and j<m else ((0,j*.01-k) if i==0 else (i*.01+k,len(x)/sr)))
+            i=j
+        else:i+=1
+    mp=lambda t:t-sum(min(max(t-a,0),b-a) for a,b in cuts)
+    out=[];p=0
+    for a,b in cuts:out.append(x[int(p*sr):int(a*sr)]);p=b
+    out.append(x[int(p*sr):]);fd=int(.004*sr)
+    out=[o for o in out if len(o)>2*fd]
+    for o in out:o[:fd]*=np.linspace(0,1,fd);o[-fd:]*=np.linspace(1,0,fd)
+    y=np.concatenate(out).astype(np.int16);w=wave.open(f,"wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes(y.tobytes());w.close()
+    print("tightened",f,[(round(a,2),round(b,2)) for a,b in cuts])
+    return [dict(w=z["w"],s=mp(z["s"]),e=mp(z["e"])) for z in words],len(y)/sr
 async def take(gid,items):   # items: consecutive lines by one speaker, spoken in ONE take so the delivery flows
     who=items[0][1];text=" ".join(x[2] for x in items)
     async with sem:
@@ -28,6 +50,7 @@ async def take(gid,items):   # items: consecutive lines by one speaker, spoken i
         q=w[k:k+c];s=max(0,q[0]["s"]-.06) if k else 0;nx=w[k+c]["s"]-.06 if k+c<len(w) else D;e=min(nx,q[-1]["e"]+.1);k+=c
         f=f"audio/l{i}.wav";subprocess.run(["ffmpeg","-y","-loglevel","error","-i",p,"-ss",str(s),"-to",str(e),"-ar","48000","-ac","1",f],check=True)
         out[i]=dict(text=t,file=f,words=[dict(w=z["w"],s=z["s"]-s,e=z["e"]-s) for z in q],dur=e-s,who=who)
+        if who=="mom":out[i]["words"],out[i]["dur"]=tighten(f,out[i]["words"])
     return out
 async def main():
     it=[l for l in LINES if l];gs=[];sc=0;i=0;prev=None
