@@ -1,9 +1,11 @@
 import json
 T=json.load(open("timing.json"));L=T["lines"];S=lambda i:L[i]["s"];E=lambda i:L[i]["e"]
 wd=lambda i,q:next(w[1] for w in L[i]["words"] if w[0].lower().startswith(q))
-ev=[(0,"pop",0),(.1,"servo",1),(S(1)+.05,"whoosh",0),(S(2)-.05,"clunk",0),(wd(4,"climbed"),"footsteps",1),(wd(4,"and")+.2,"thud",0),(S(5)-.05,"lock",0),(S(6)+.05,"servo",.5),(wd(6,"mom"),"thud",0),(wd(6,"and"),"servo",.35),(wd(6,"and")+.35,"clunk",0),(wd(6,"and")+.55,"whoosh",0),
-(S(8)+.1,"whoosh",0),(wd(8,"clouds")-.35,"whoosh",0),(wd(9,"then"),"servo",1),(E(9)-.3,"pop",0),(S(10),"chime",0),(wd(11,"even"),"ding",0),(wd(12,"they"),"boing",0),(wd(13,"six"),"pop",0),(wd(13,"hats"),"pop",0),(wd(14,"made"),"stretch",.7),(wd(15,"sign")-.05,"ding",0),(S(16),"thud",0),
-(wd(17,"opens")-.2,"crack",0),(wd(17,"and")+.3,"whoosh",0),(S(19)-.05,"lock",0),(wd(20,"opened"),"crack",0),(wd(20,"opened")+.3,"whoosh",0),(wd(21,"grabbed"),"clunk",0),(S(23),"chime",0),(S(25)+.15,"whoosh",0),(S(25)+.5,"thud",0),(S(26)+.1,"servo",1.6),(wd(28,"he"),"lock",0),(wd(28,"he")+.4,"crack",0),
-(wd(29,"home")-.1,"pop",0),(wd(29,"stay")-.05,"pop",0),(S(29)+.2,"servo",3.6),(S(30)+.6,"crack",0),(T["total"]-.45,"clunk",0)]
-ev+=[(S(i)-.08,"swish",0) for i in range(1,30) if i not in{2,5,19}]
-json.dump(sorted(ev),open("events.json","w"));json.dump(dict(mood="none",root=38,bpm=96,twist=S(23)),open("meta.json","w"))
+D=T["total"]-S(27);P=lambda k:S(27)+k*D
+ev=[(0,"pop",0),(.05,"servo",.95),(1.05,"clunk",0),(1.08,"thud",0),(wd(2,"climbed"),"footsteps",1),(wd(2,"and")+.2,"thud",0),(S(3)-.05,"lock",0),(S(4)+.05,"servo",.5),(wd(4,"mom"),"thud",0),(wd(4,"and"),"servo",.35),(wd(4,"and")+.35,"clunk",0),(wd(4,"and")+.55,"whoosh",0),
+(S(6)+.1,"whoosh",0),(wd(6,"clouds")-.35,"whoosh",0),(S(7),"warp",.8),(S(8)+.05,"servo",.9),(E(8)-.35,"pop",0),(S(9),"chime",0),(wd(10,"even"),"ding",0),(wd(11,"stilts"),"boing",0),(wd(11,"six"),"pop",0),(wd(11,"giant"),"stretch",.6),(S(12),"thud",0),
+(wd(13,"falls")-.3,"crack",0),(wd(13,"falls"),"whoosh",0),(wd(13,"and"),"fall",.6),(wd(13,"and")+.5,"whoosh",0),(S(15)-.05,"lock",0),(wd(16,"opened"),"crack",0),(wd(16,"opened")+.3,"whoosh",0),(wd(17,"grabbed"),"clunk",0),(S(19),"chime",0),
+(S(21)+.12,"whoosh",0),(S(21)+.77,"thud",0),(S(21)+1.05,"clunk",0),(S(22)+.5,"thud",0),(S(23)+.1,"servo",1.6),(wd(25,"he"),"lock",0),(wd(25,"he")+.4,"crack",0),
+(wd(27,"mom")-.1,"pop",0),(wd(27,"dad")-.08,"pop",0),(P(.05),"servo",1.8),(P(.5),"clunk",0),(P(.53),"servo",.9),(P(.68),"lock",0),(P(.76),"crack",0)]
+ev+=[(S(i)-.08,"swish",0) for i in range(1,28) if i not in{3,15}]
+json.dump(sorted(ev),open("events.json","w"));json.dump(dict(mood="none",root=38,bpm=96,twist=S(19)),open("meta.json","w"))
