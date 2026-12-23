@@ -6,7 +6,7 @@ MAYOR = dict(voice="en-US-GuyNeural", rate="+25%", pitch="+6Hz")
 DAD = dict(voice="en-US-BrianNeural", rate="+17%", pitch="-4Hz")
 # Part 2: Noah saves Mom by out-climbing the rule, and finds the town above the clouds. n = Noah narrating, theo = Noah talking in the scene
 LINES = [
-("n","It's illegal to be the tallest here. Tonight, that's my mom.",.15),None,
+("n","In this town, it's illegal to be the tallest. Tonight, that's my mom.",.15),None,
 ("mom","Run, Noah!",.12),None,
 ("n","Nope. I climbed the town sign, and stood right on top.",.25),None,
 ("mach","New tallest found.",.25),None,
