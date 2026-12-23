@@ -64,7 +64,7 @@ async def main():
     scenes=[[]];flat=[];t=.05;k=0
     for l in LINES:
         if not l:scenes.append([]);continue
-        x=r[k];k+=1;l=(l[0],l[1],l[2]*.2 if l[2]<=.15 else l[2]*.7);x["pause"]=l[2];scenes[-1].append(x)
+        x=r[k];k+=1;l=(l[0],l[1],l[2]*.6 if l[2]<=.15 else l[2]*.95);x["pause"]=l[2];scenes[-1].append(x)
         flat.append(dict(s=t,e=t+x["dur"],who=x["who"],text=x["text"],words=[[q["w"],t+q["s"],t+q["e"]] for q in x["words"]]));print(k-1,round(t,2),x["text"]);t+=x["dur"]+l[2]
     json.dump(scenes,open("audio/lines.json","w"));json.dump(dict(total=t+.3,lines=flat),open("timing.json","w"));print("total",t+.3)
 asyncio.run(main())

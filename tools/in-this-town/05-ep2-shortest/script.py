@@ -1,9 +1,9 @@
-TEEN = dict(voice="en-US-AndrewNeural", rate="+44%", pitch="+66Hz")   # livelier stock voice at teen pitch
-SHOUT = dict(voice="en-US-AndrewNeural", rate="+35%", pitch="+105Hz")  # lines Noah says out loud in the scene
-MOM = dict(voice="en-US-JennyNeural", rate="+50%", pitch="+22Hz")
+TEEN = dict(voice="en-US-AndrewNeural", rate="+36%", pitch="+66Hz")   # livelier stock voice at teen pitch
+SHOUT = dict(voice="en-US-AndrewNeural", rate="+28%", pitch="+105Hz")  # lines Noah says out loud in the scene
+MOM = dict(voice="en-US-JennyNeural", rate="+44%", pitch="+22Hz")
 MACH = dict(voice="en-US-ChristopherNeural", rate="+5%", pitch="-22Hz")
 MAYOR = dict(voice="en-US-GuyNeural", rate="+25%", pitch="+6Hz")
-DAD = dict(voice="en-US-BrianNeural", rate="+24%", pitch="-4Hz")
+DAD = dict(voice="en-US-BrianNeural", rate="+17%", pitch="-4Hz")
 # Part 2: Noah saves Mom by out-climbing the rule, and finds the town above the clouds. n = Noah narrating, theo = Noah talking in the scene
 LINES = [
 ("n","The claw was coming for my mom.",.1),("n","Just like it took my dad.",.2),None,
