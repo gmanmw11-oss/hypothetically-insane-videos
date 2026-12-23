@@ -17,3 +17,4 @@ Extra step: `bash master.sh` after mix.py makes audio/fin*.wav (brighter, even l
 Voice in 04: stock AndrewNeural +44%, +66Hz (Noah speaking in the scene: +35%, +105Hz).
 Exact length: LEN=60 node render.cjs video i 4, then atempo=<timing total/60> on the audio when muxing.
 05-ep2-shortest: Part 2 (cloud town, stilts, Dad, vote cards). Same run order as 04.
+07-dont-look-back: new story (kitchen, classroom, spoon reflection, see-through people, crumble effect, looping end). Order: voice_run.py, retime.py (adds or trims pauses without re-recording), events.py, mix.py (and `mix.py nomusic`), master.sh, build.sh <name> <council folder>. build.sh also calls council_prep.sh (it expects it at ../council/prep.sh).
