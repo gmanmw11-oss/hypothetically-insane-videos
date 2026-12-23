@@ -61,7 +61,7 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
 
 ## Story series: "In This Town" (`series/in-this-town/`, source `tools/in-this-town/`)
 - 3D blocky first-person stories, each with one crazy town rule. How to build: `tools/in-this-town/README.md`. Start new episodes from `04-tallest-soft-style`.
-- **Ep 1:** being the tallest is illegal. Noah tells it. Cliffhanger: his mom is really the tallest. Vote: run or save her. Newest files: `ep01-tallest-noah*.mp4`.
+- **Ep 1:** being the tallest is illegal. Noah tells it. Cliffhanger: his mom is really the tallest. Vote: run or save her. Newest files: `ep01-tallest-60s*.mp4`.
 - Voices: Noah = Andrew (see standing rules). Mom = `en-US-JennyNeural` `+50% / +22Hz` (fast and lively like Noah, no pauses inside her lines: voice_run.py trims them). The boy was called Theo in the first drafts; his name is Noah now.
 - Look I asked for: rounded characters, dot-eye faces, blurred backgrounds, quick cuts, one small lowercase word at a time. Fast talking.
 - Always make two copies: one with the original synth track, one with no music so I can add "Numbers" by TEMPOREX in the app.
