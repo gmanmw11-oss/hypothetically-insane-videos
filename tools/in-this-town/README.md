@@ -16,3 +16,4 @@ Order: voice_run.py, events.py (sound timings), mix.py, render.cjs.
 Extra step: `bash master.sh` after mix.py makes audio/fin*.wav (brighter, even level). Needs `npm i @fontsource/fredoka`.
 Voice in 04: stock AndrewNeural +44%, +66Hz (Noah speaking in the scene: +35%, +105Hz).
 Exact length: LEN=60 node render.cjs video i 4, then atempo=<timing total/60> on the audio when muxing.
+05-ep2-shortest: Part 2 (cloud town, stilts, Dad, vote cards). Same run order as 04.

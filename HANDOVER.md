@@ -65,7 +65,10 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
 - Voices: Noah = Andrew (see standing rules). Mom = `en-US-JennyNeural` `+50% / +22Hz` (fast and lively like Noah, no pauses inside her lines: voice_run.py trims them). The boy was called Theo in the first drafts; his name is Noah now.
 - Look I asked for: rounded characters, dot-eye faces, blurred backgrounds, quick cuts, one small lowercase word at a time. Fast talking.
 - Always make two copies: one with the original synth track, one with no music so I can add "Numbers" by TEMPOREX in the app.
-- **Ep 2 (next):** depends on the vote.
+  - Council on Ep 1: 7 / 7.5 / 7. Not fixed in Ep 1; the fixes went into Ep 2.
+- **Ep 2:** `ep02-shortest*.mp4` (51s). Made before any votes, using "save her". Noah climbs the rule sign so the claw takes him instead of Mom; it carries him to a town above the clouds where being the SHORTEST is illegal; he finds his dad. The claw only holds one. Vote: go home to MOM or stay with DAD. Dad = `en-US-BrianNeural` `+24% / -4Hz`. Not reviewed by the council yet.
+- Council lessons for this series: danger in the first frame, don't explain the same thing twice, keep the rule's logic airtight, scared faces and something moving at the end, a vote where both choices cost something, vote cards on screen.
+- **Ep 3 (next):** depends on the MOM or DAD vote. Start from `05-ep2-shortest`.
 
 ## Puzzles: "Find the Odd Emoji" (`puzzles/find-the-odd-emoji/`, source `tools/hi-shorts/emoji/`)
 - **#1:** shows the answers (red circle), with 4 levels at 6s each.
