@@ -11,3 +11,6 @@ Copy an episode folder to a scratch dir, then:
 
 03-tallest-teen: Theo = BrianMultilingualNeural +60% (first version was +34%), +32Hz. Lines by the same speaker are recorded in one take, then split.
 Order: voice_run.py, events.py (sound timings), mix.py, render.cjs.
+
+04-tallest-soft-style: rounder characters, dot-eye faces, blurred backgrounds, pitched-roof houses, party lights, one lowercase word at a time.
+Extra step: `bash master.sh` after mix.py makes audio/fin*.wav (brighter, even level). Needs `npm i @fontsource/fredoka`.

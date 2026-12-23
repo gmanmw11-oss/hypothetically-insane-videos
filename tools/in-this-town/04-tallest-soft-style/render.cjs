@@ -1,0 +1,11 @@
+// node render.cjs sheet|video part nparts
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path'),{spawn}=require('child_process');
+const [,,mode,P='0',N='1']=process.argv;const FPS=30;
+(async()=>{const srv=http.createServer((q,r)=>{const f=path.join(__dirname,q.url.split('?')[0]);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('console',m=>['error','warning'].includes(m.type())&&!/GPU stall|favicon|404/.test(m.text())&&console.log(m.text()));p.on('pageerror',e=>{console.log('ERR',e.message,e.stack);process.exit(1)});
+await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForFunction('window.ready',null,{timeout:60000});
+if(mode=='at'){for(const t of process.argv.slice(3))fs.writeFileSync('at_'+t+'.jpg',Buffer.from(await p.evaluate(t=>frame(t),+t),'base64'))}
+else if(mode=='sheet'){fs.mkdirSync('sheet',{recursive:true});const sh=await p.evaluate('shots');let t0=Date.now(),n=0;for(let i=+P;i<sh.length;i+=+N)for(const[j,k]of[[0,.12],[1,.5],[2,.92]]){const t=sh[i][0]+(sh[i][1]-sh[i][0])*k;fs.writeFileSync(`sheet/${String(i).padStart(2,'0')}_${j}.jpg`,Buffer.from(await p.evaluate(t=>frame(t),t),'base64'));n++}console.log('ms/frame',(Date.now()-t0)/n)}
+else{const tot=JSON.parse(fs.readFileSync('timing.json')).total,F=Math.round(tot*FPS),a=Math.floor(F*P/N),z=Math.floor(F*(+P+1)/N);const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',''+FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-threads','1',`part${P}.mp4`],{stdio:['pipe','inherit','inherit']});
+for(let i=a;i<z;i++){const d=Buffer.from(await p.evaluate(t=>frame(t),i/FPS),'base64');if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r));if((i-a)%100==0)console.log(P,i-a,'/',z-a)}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log(P,'done')}
+await b.close();srv.close()})();
