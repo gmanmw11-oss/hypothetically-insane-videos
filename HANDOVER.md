@@ -14,7 +14,10 @@ Paste this into the new chat:
 ## Standing rules (always follow)
 - **Captions:** 100 characters or fewer, with viral hashtags.
 - **Content:** facts must be real, no made-up stats, no brand names or logos, and no copies of real games or other creators' videos.
-- **Narrator voice:** never distorted, and never change it. It's `en-US-AndrewMultilingualNeural` with `SAME = dict(rate="+12%", pitch="+12Hz")`.
+- **Narrator voice (every video from now on, all channels):** Andrew, `en-US-AndrewNeural` with `dict(rate="+44%", pitch="+66Hz")`. Chosen by me on Dec 23; it replaces the old `en-US-AndrewMultilingualNeural +12% / +12Hz`. Don't change it unless I ask.
+  - When the narrator says a line out loud in a scene: same voice, `rate="+35%", pitch="+105Hz"`.
+  - Record back-to-back narrator lines in one take (see `tools/in-this-town/04-tallest-soft-style/voice_run.py`) so it doesn't sound robotic.
+  - Older `script.py` files still have the old setting: update it before reusing them.
 - **Story character voices:**
   - Milo: `en-US-AnaNeural +10%`
   - Mom: `en-US-AriaNeural -10%, -6Hz, vol -15%`
@@ -55,6 +58,13 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - Use a one-tap emoji vote ("comment 🍪 or 🪜").
   - Run it through the council until 9.5.
 - Captions and pinned comments are in `series/last-kid-in-town/`.
+
+## Story series: "In This Town" (`series/in-this-town/`, source `tools/in-this-town/`)
+- 3D blocky first-person stories, each with one crazy town rule. How to build: `tools/in-this-town/README.md`. Start new episodes from `04-tallest-soft-style`.
+- **Ep 1:** being the tallest is illegal. Theo tells it. Cliffhanger: his mom is really the tallest. Vote: run or save her. Newest files: `ep01-tallest-new-voice*.mp4`.
+- Look I asked for: rounded characters, dot-eye faces, blurred backgrounds, quick cuts, one small lowercase word at a time. Fast talking.
+- Always make two copies: one with the original synth track, one with no music so I can add "Numbers" by TEMPOREX in the app.
+- **Ep 2 (next):** depends on the vote.
 
 ## Puzzles: "Find the Odd Emoji" (`puzzles/find-the-odd-emoji/`, source `tools/hi-shorts/emoji/`)
 - **#1:** shows the answers (red circle), with 4 levels at 6s each.
