@@ -226,7 +226,7 @@ const SH=[
  [s(8),(u,k,t)=>{envS();const D=e(8)-s(8),q=ss(u,0,D-.4),y=mix(1.9,0,q),o=ss(u,D-.35,D);setClaw(X,y+3.95+2.5*o,0,o);C(X+.5,1.6+.4*(1-q),6.0-.5*k,X,1.6+.8*(1-q),0,50);put(theoT,{x:X,z:0,y,...(q<.95?{aL:2.7*(1-q)+.3,out:.3}:{}),face:q<.8?'shut|wob':'wide|o'},t);
    for(const q2 of[-1,1]){const d=q2>0?folk[7]:folk[4];onStilts(d,{x:q2*2.7,z:-3.4,hx:.3,face:'side|flat'},t)}
    for(let i=0;i<6;i++){const m=fly[i],p=cl((u-(D-.45))*2);m.visible=p>0&&p<1;m.position.set(X+Math.sin(i)*(.5+p*1.1),.12+.25*p,Math.cos(i)*(.4+p*.8));m.scale.setScalar(.22*(1-p)+.02)}}],
- [s(9),(u,k,t)=>{envS();C(X+.8-.8*k,2.2+.5*k,7.6+2.2*k,X,4.2+.8*k,-4,66);put(theoT,{x:X-.2,z:1.6,ry:PI,hy:.4*Math.sin(u*3),aL:.3,hx:-.3},t)}],
+ [s(9),(u,k,t)=>{envS();C(X+.8-.8*k,2.2+.5*k,7.6+2.2*k,X,4.2+.8*k,-4,66);{const w=mix(4.6,-4.6,cl(u/1.45));put(theoT,{x:X-.2,z:1.6,ry:PI,hy:u<1.1?mix(-.8,.8,cl(u/1.1)):.4*Math.sin(u*3),aL:.3,hx:-.3},t);onStilts(folk[1],{x:w*.62,z:3.9,ry:-PI/2,crouch:.12+.12*Math.sin(t*12),aL:.5*Math.sin(t*12),aR:-.5*Math.sin(t*12),face:'open|smile'},t);folk[1].root.position.y+=.1*Math.abs(Math.sin(t*12))}}],
  [s(10),(u,k,t)=>{envS();const v=wd(10,'even')-s(10);if(u<v){C(X-.3+.6*k,4.7,3.6,X,4.75,-2.5,46);up(t,(i,x,z)=>({z:z+.4,x:x*.8,aR:i%2?2.6+.35*Math.sin(t*9+i):0,face:'joy|grin'}),7);onStilts(victim,{x:.1,z:-1.2,aR:2.7+.3*Math.sin(t*9),face:'joy|grin'},t)}
    else{C(X+.4,3.8,3.5-.3*(u-v),X,4.0,-1,44);put(mayor,{x:X,z:-1,face:'sideL|flat',hy:.1,aL:.2,out:.3,aR:.9},t);up(t,(i,x,z)=>i>2?{}:null)}}],
  [s(11),(u,k,t)=>{envS();const a=wd(11,'stilts')-s(11)-.04,b=wd(11,'six')-s(11)-.04,c=wd(11,'giant')-s(11)-.04;

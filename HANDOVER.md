@@ -61,11 +61,11 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
 
 ## Story series: "In This Town" (`series/in-this-town/`, source `tools/in-this-town/`)
 - 3D blocky first-person stories, each with one crazy town rule. How to build: `tools/in-this-town/README.md`. Start new episodes from `04-tallest-soft-style`.
-- **Ep 1:** being the tallest is illegal. Noah tells it. Cliffhanger: his mom is really the tallest. Vote: run or save her. Newest files: `ep01-tallest-60s*.mp4`.
+- **Ep 1:** being the tallest is illegal. Noah tells it. Cliffhanger: his mom is really the tallest. Vote: run or save her. Newest files: `ep01-tallest-final*.mp4` (59s, rebuilt from council notes; source `06-ep1-tallest-final`).
 - Voices: Noah = Andrew (see standing rules). Mom = `en-US-JennyNeural` `+50% / +22Hz` (fast and lively like Noah, no pauses inside her lines: voice_run.py trims them). The boy was called Theo in the first drafts; his name is Noah now.
 - Look I asked for: rounded characters, dot-eye faces, blurred backgrounds, quick cuts, one small lowercase word at a time. Fast talking.
 - Always make two copies: one with the original synth track, one with no music so I can add "Numbers" by TEMPOREX in the app.
-  - Council on Ep 1: 7 / 7.5 / 7. Not fixed in Ep 1; the fixes went into Ep 2.
+  - Council on Ep 1: old cut 7 / 7.5 / 7, rebuilt cut 7.5 / 8 / 8 (analyst / critic / strategist), then their notes were fixed.
 - **Ep 2:** `ep02-shortest-final*.mp4` (55s, with council fixes; I asked for it a little slower, to match the original Ep 1 pace of about 280 words a minute. Settings are in `script.py`). Made before any votes, using "save her". Noah climbs the rule sign so the claw takes him instead of Mom; it carries him to a town above the clouds where being the SHORTEST is illegal; he finds his dad. The claw only holds one. Vote: go home to MOM or stay with DAD. Dad = `en-US-BrianNeural` `+24% / -4Hz`. Council: 7 / 7 / 7.5, then 7.5 / 8 / 8, then final 8 / 8.5 / 8.5 (analyst / critic / strategist). They said that is their honest ceiling before real audience stats, and none of them would block posting.
 - Council lessons for this series: danger in the first frame, don't explain the same thing twice, keep the rule's logic airtight, scared faces and something moving at the end, a vote where both choices cost something, vote cards on screen.
 - **Ep 3 (next):** depends on the MOM or DAD vote. Start from `05-ep2-shortest`.
