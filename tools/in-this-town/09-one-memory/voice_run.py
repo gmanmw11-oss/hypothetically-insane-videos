@@ -31,7 +31,7 @@ async def take(gid,items):   # items: consecutive lines by one speaker, spoken i
     async with sem:
         for a in range(12):
             try:
-                o=V[who];au=b"";w=[]
+                o=SAD if who=='n' and items[0][0]>=8 else V[who];au=b"";w=[]
                 async for ch in edge_tts.Communicate(text,o["voice"],rate=o["rate"],pitch=o["pitch"],boundary="WordBoundary",proxy=os.environ["HTTPS_PROXY"]).stream():
                     if ch["type"]=="audio":au+=ch["data"]
                     else:w.append(dict(w=ch["text"],s=ch["offset"]/1e7,e=(ch["offset"]+ch["duration"])/1e7))
@@ -64,7 +64,7 @@ async def main():
     scenes=[[]];flat=[];t=.05;k=0
     for l in LINES:
         if not l:scenes.append([]);continue
-        x=r[k];k+=1;l=(l[0],l[1],l[2]*.3 if l[2]<=.15 else l[2]*.75);x["pause"]=l[2];scenes[-1].append(x)
+        x=r[k];k+=1;l=(l[0],l[1],l[2]*.6 if l[2]<=.15 else l[2]*.95);x["pause"]=l[2];scenes[-1].append(x)
         flat.append(dict(s=t,e=t+x["dur"],who=x["who"],text=x["text"],words=[[q["w"],t+q["s"],t+q["e"]] for q in x["words"]]));print(k-1,round(t,2),x["text"]);t+=x["dur"]+l[2]
     json.dump(scenes,open("audio/lines.json","w"));json.dump(dict(total=t+.02,lines=flat),open("timing.json","w"));print("total",t+.02)
 asyncio.run(main())

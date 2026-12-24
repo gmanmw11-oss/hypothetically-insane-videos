@@ -13,7 +13,7 @@ def put(b,x,t):
     j=int(t*SR);n=min(len(x),N-j)
     if n>0:b[j:j+n]+=x[:n]
 TUNE=[(64,1),(67,1),(74,2),(72,1),(69,1),(67,2),(64,1),(65,1),(69,2),(67,3)]   # (midi, beats)
-B=.29
+B=.33
 def hum(t0,t1,g):
     b=np.zeros(N);t=t0;k=0;ph=0.
     while t<t1-.15:
@@ -25,7 +25,7 @@ h=np.zeros(N)
 for a,b,g in((wd(7,"hummed"),E(7),.022),(E(7),S(8)+.1,.075),(wd(20,"humming"),E(20),.024),(E(20),S(21)+.1,.08),(wd(27,"humming")+.1,E(27)+.1,.03),(E(27)+.1,S(28)+.1,.085)):h+=hum(a,b,g)
 def key(m,v,d=2.6):
     x=np.arange(int(d*SR))/SR;f=hz(m);s=sum(a*np.sin(2*np.pi*f*n*(1+.0004*n*n)*x)*np.exp(-x*(1.3+.9*n)) for n,a in((1,1),(2,.42),(3,.16),(4,.07)));return lp(s*np.minimum(1,x/.012),2200)*v*np.minimum(1,(d-x)/.1)
-pn=np.zeros(N);beat=.5;bar=beat*3;PR=[(45,60,64,69),(41,60,65,69),(48,60,64,67),(43,59,62,67)];PM=[(48,60,64,67),(43,59,62,67),(45,60,64,69),(41,60,65,69)]
+pn=np.zeros(N);beat=.58;bar=beat*3;PR=[(45,60,64,69),(41,60,65,69),(48,60,64,67),(43,59,62,67)];PM=[(48,60,64,67),(43,59,62,67),(45,60,64,69),(41,60,65,69)]
 t=0;k=0
 while t<O:
     happy=t<S(8)-.3 or S(18)<t;quiet=E(11)-.1<t<S(12);c=(PM if happy else PR)[k%4];v=.05 if not quiet else 0

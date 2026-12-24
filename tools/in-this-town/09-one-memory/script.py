@@ -1,10 +1,11 @@
-TEEN = dict(voice="en-US-AndrewNeural", rate="+44%", pitch="+66Hz")   # livelier stock voice at teen pitch
+TEEN = dict(voice="en-US-AndrewNeural", rate="+18%", pitch="+38Hz")   # calmer, sadder read for this story
+SAD = dict(voice="en-US-AndrewNeural", rate="+11%", pitch="+30Hz")    # from the moment Grandpa forgets him
 SHOUT = dict(voice="en-US-AndrewNeural", rate="+35%", pitch="+105Hz")  # lines Noah says out loud in the scene
 MOM = dict(voice="en-US-JennyNeural", rate="+50%", pitch="+22Hz")
 MACH = dict(voice="en-US-ChristopherNeural", rate="+5%", pitch="-22Hz")
 MAYOR = dict(voice="en-US-GuyNeural", rate="+25%", pitch="+6Hz")
 DAD = dict(voice="en-US-RogerNeural", rate="-4%", pitch="-14Hz")   # Grandpa
-MAYA = dict(voice="en-US-EmmaNeural", rate="+12%", pitch="+4Hz")   # the nurse
+MAYA = dict(voice="en-US-EmmaNeural", rate="+4%", pitch="+0Hz")   # the nurse
 # "One Memory": one complete story, no parts. n = Noah narrating, dad = Grandpa, maya = the nurse
 LINES = [
 ("n","In this town, you only get to keep one memory.",.35),
