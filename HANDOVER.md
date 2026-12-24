@@ -74,6 +74,7 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
   - 41s cut: `town2-dont-look-back-medium-pauses*.mp4` (41s): about 0.2s between and inside lines, 0.3-0.6s on the big moments. Not scored by the council.
   - Voices: Eli = the same Andrew voice as Noah, Mom = Jenny, Maya = EmmaNeural +30%, +14Hz.
   - Council (analyst / critic / strategist): script 8.7 / 8.8 / 8.7, first cut 8.4 / 8.3 / 8.4, second cut 8.8 / 8.8 / 8.8 and "post it". Small fixes after that (hat, spoon handle, footsteps, Maya more solid) were not re-scored.
+- **Unicorn story, Part 1:** `town3-unicorn-part1*.mp4` (43s, source `08-unicorn`). My idea: everybody has a unicorn except him, it gets delivered at the end, and **Part 2 opens the box**. New kid **Leo** (green hoodie, spiky hair), 11, still waiting 4 years after he turned seven. Everyone else gets a pink box; his is black with chains, and the note says "Sorry for the wait. This one kept escaping." It knocks, and an eye looks out of an air hole. Part 1 never shows what's inside. Same emotional Andrew voice. Not scored by the council.
 - Start episodes with the words "In this town..." (I asked for this on Ep 2).
 - Council lessons for this series: danger in the first frame, don't explain the same thing twice, keep the rule's logic airtight, scared faces and something moving at the end, a vote where both choices cost something, vote cards on screen.
 - **Ep 3 (next):** depends on the MOM or DAD vote. Start from `05-ep2-shortest`.
