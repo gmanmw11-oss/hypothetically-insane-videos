@@ -24,7 +24,6 @@ LINES = [
 ("n","Then last night, at midnight, the doorbell rang.",.3),None,
 ("n","And there was a box on my porch, with my name on it!",.2),None,
 ("n","But it wasn't pink.",.3),("n","It was black. With chains.",.3),None,
-("n","The note said, sorry for the wait. This one kept escaping.",.3),None,
 ("n","And then, it knocked!",1.0),None,
 ("n","So, what does mine do? Comment your guess, and follow for part two, when I open it.",.3),
 ]
