@@ -14,7 +14,7 @@ LINES = [
 ("n","So people save the big stuff.",.12),
 ("n","My teacher kept her wedding. My neighbor kept the day he won a million dollars.",.25),
 ("n","My grandpa closed his jar years ago. But he'd never tell anybody what was in it.",.2),None,
-("dad","You'll see it one day, Noah.",.35),None,
+("dad","He'd just say, you'll see it one day, Noah.",.35),None,
 ("n","Every day, he walked me home from school. And every day, he hummed the same silly song.",1.6),
 ("n","Then one day, he got lost on the way home.",.5),
 ("n","First, he forgot our street. Then, he forgot the song. Then, he forgot my grandma's name.",.4),
@@ -24,7 +24,7 @@ LINES = [
 ("n","Because he got to keep one memory. One. And I knew it wasn't me.",.45),
 ("n","So I stopped visiting. One week. Then two. Then the whole winter.",.5),None,
 ("n","Until one night, his nurse called.",.2),None,
-("maya","He opens his jar every single night. You need to see this.",.25),None,
+("maya","She said, he opens his jar every single night. You need to see this.",.25),None,
 ("n","So I ran there, in the snow. And I looked inside.",.7),
 ("n","It wasn't his wedding. It wasn't the day he met my grandma.",.35),
 ("n","It was just some random Tuesday.",.35),
@@ -32,15 +32,18 @@ LINES = [
 ("n","That's it. That's the whole memory.",.4),
 ("n","Out of his entire life, he kept me.",1.0),
 ("n","The nurse said, every night she points at that little boy, and asks him who it is.",.3),None,
-("dad","I don't know his name. But I sure do love him.",1.2),None,
+("dad","And he says, I don't know his name. But I sure do love him.",1.2),None,
 ("n","So now, I walk him home, every single day.",.35),
 ("n","He still doesn't know my name.",.5),
 ("n","But yesterday, he grabbed my hand, and he started humming.",1.7),
 ("n","And that night, I finally closed my jar.",1.2),
 ]
 
-# Noah: ONE steady voice, same pace and loudness for every line. The voice drifts up and down from line to line by itself,
-# so EVEN is the small pitch setting (Hz) that brings each line back to the same note.
-NOAH = "en-US-AndrewMultilingualNeural"; NOAH_RATE = "+14%"
-EVEN = {0: 13, 1: 17, 2: 13, 3: -8, 4: 19, 5: 4, 7: -3, 8: 7, 9: -5, 10: 0, 12: -2, 13: 13, 14: -5, 15: 6, 17: -8, 18: 14, 19: -3, 20: -3, 21: 5, 22: 10, 23: 14, 25: 4, 26: 5, 27: 16, 28: 20}
-SAY = {11:"I'm sorry, son... Do I know you?",24:"I don't know his name... But I sure do love him."}
+# ONE VOICE: the original Andrew reads every line, Grandpa and the nurse included, in ONE take with ONE setting.
+# Never change VOICE from line to line. Emotion comes only from SAY (catches and pauses) and SOFT (loudness in dB).
+VOICE = dict(voice="en-US-AndrewNeural", rate="+18%", pitch="+16Hz")
+SAY = {2:"But when you get old... every other day you ever lived, goes dark.",9:"First, he forgot our street. Then, he forgot the song. Then... he forgot my grandma's name.",
+ 10:"And on my thirteenth birthday, I ran up to hug him. And he looked at me... and said.",11:"I'm sorry, son... Do I know you?",12:"I cried so hard... I couldn't breathe.",
+ 13:"Because he got to keep one memory. One. And I knew... it wasn't me.",14:"So I stopped visiting. One week. Then two. Then... the whole winter.",
+ 21:"That's it. That's... the whole memory.",22:"Out of his entire life... he kept me.",24:"And he says, I don't know his name... But I sure do love him.",26:"He still... doesn't know my name.",28:"And that night... I finally closed my jar."}
+SOFT = {8:-1,9:-1,11:-1,12:-1.5,13:-2,14:-2,17:.5,19:-1.5,21:-2,22:-2,24:-1.5,26:-1.5,28:-1}
