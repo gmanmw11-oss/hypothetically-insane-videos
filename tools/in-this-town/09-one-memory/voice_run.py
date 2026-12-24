@@ -4,7 +4,7 @@ exec(open("script.py").read());V=dict(n=TEEN,theo=SHOUT,mom=MOM,mach=MACH,mayor=
 sem=asyncio.Semaphore(3)
 import re
 def dur(p):return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
-def tighten(f,words,keep=.045):   # cut silences inside a line down to `keep` seconds; returns (words,duration)
+def tighten(f,words,keep=.24):   # cut silences inside a line down to `keep` seconds; returns (words,duration)
     import wave,numpy as np
     w=wave.open(f);sr=w.getframerate();x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float);w.close()
     n=int(.01*sr);m=len(x)//n;e=np.sqrt((x[:m*n].reshape(m,n)**2).mean(1));q=e<e.max()*.035
@@ -27,11 +27,13 @@ def tighten(f,words,keep=.045):   # cut silences inside a line down to `keep` se
     print("tightened",f,[(round(a,2),round(b,2)) for a,b in cuts])
     return [dict(w=z["w"],s=mp(z["s"]),e=mp(z["e"])) for z in words],len(y)/sr
 async def take(gid,items):   # items: consecutive lines by one speaker, spoken in ONE take so the delivery flows
-    who=items[0][1];text=" ".join(x[2] for x in items)
+    who=items[0][1];text=" ".join(SAY.get(x[0],x[2]) for x in items)
     async with sem:
         for a in range(12):
             try:
-                o=SAD if who=='n' and items[0][0]>=8 else V[who];au=b"";w=[]
+                o=V[who]
+                if who=='n':a1,a2,_=DIR[items[0][0]];o=dict(voice=NOAH,rate=f'{a1:+d}%',pitch=f'{a2:+d}Hz')
+                au=b"";w=[]
                 async for ch in edge_tts.Communicate(text,o["voice"],rate=o["rate"],pitch=o["pitch"],boundary="WordBoundary",proxy=os.environ["HTTPS_PROXY"]).stream():
                     if ch["type"]=="audio":au+=ch["data"]
                     else:w.append(dict(w=ch["text"],s=ch["offset"]/1e7,e=(ch["offset"]+ch["duration"])/1e7))
@@ -47,16 +49,16 @@ async def take(gid,items):   # items: consecutive lines by one speaker, spoken i
     assert sum(n)==len(w),(text,[q["w"] for q in w])
     out={};k=0
     for (i,_,t),c in zip(items,n):
-        q=w[k:k+c];s=max(0,q[0]["s"]-.06) if k else 0;nx=w[k+c]["s"]-.06 if k+c<len(w) else D;e=min(nx,q[-1]["e"]+.1);k+=c
-        f=f"audio/l{i}.wav";subprocess.run(["ffmpeg","-y","-loglevel","error","-i",p,"-ss",str(s),"-to",str(e),"-ar","48000","-ac","1",f],check=True)
-        out[i]=dict(text=t,file=f,words=[dict(w=z["w"],s=z["s"]-s,e=z["e"]-s) for z in q],dur=e-s,who=who)
+        q=w[k:k+c];s=max(0,q[0]["s"]-.06) if k else 0;nx=w[k+c]["s"]-.06 if k+c<len(w) else D;e=min(nx,q[-1]["e"]+.45);k+=c;G=DIR[i][2] if who=='n' else 0
+        f=f"audio/l{i}.wav";subprocess.run(["ffmpeg","-y","-loglevel","error","-ss",str(s),"-t",str(e-s),"-i",p,"-af",f"afade=t=in:d=0.008,afade=t=out:st={e-s-.05}:d=0.05","-ar","48000","-ac","1",f],check=True)
+        out[i]=dict(text=t,file=f,words=[dict(w=z["w"],s=z["s"]-s,e=z["e"]-s) for z in q],dur=e-s,who=who,gain=G)
         if who in("mom","dad","maya"):out[i]["words"],out[i]["dur"]=tighten(f,out[i]["words"])
     return out
 async def main():
     it=[l for l in LINES if l];gs=[];sc=0;i=0;prev=None
     for l in LINES:
         if not l:prev=None;continue
-        if prev==l[0]:gs[-1].append((i,l[0],l[1]))
+        if prev==l[0] and (l[0]!='n' or DIR[i]==DIR[i-1]):gs[-1].append((i,l[0],l[1]))
         else:gs.append([(i,l[0],l[1])])
         prev=l[0];i+=1
     r={}
@@ -64,7 +66,7 @@ async def main():
     scenes=[[]];flat=[];t=.05;k=0
     for l in LINES:
         if not l:scenes.append([]);continue
-        x=r[k];k+=1;l=(l[0],l[1],l[2]*.6 if l[2]<=.15 else l[2]*.95);x["pause"]=l[2];scenes[-1].append(x)
-        flat.append(dict(s=t,e=t+x["dur"],who=x["who"],text=x["text"],words=[[q["w"],t+q["s"],t+q["e"]] for q in x["words"]]));print(k-1,round(t,2),x["text"]);t+=x["dur"]+l[2]
+        x=r[k];k+=1;l=(l[0],l[1],l[2]*.6 if l[2]<=.15 else l[2]*.95);le=x["words"][-1]["e"]+.05;x["pause"]=max(0,l[2]-(x["dur"]-le));scenes[-1].append(x)
+        flat.append(dict(s=t,e=t+min(x["dur"],le),who=x["who"],text=x["text"],words=[[q["w"],t+q["s"],t+q["e"]] for q in x["words"]]));print(k-1,round(t,2),x["text"]);t+=x["dur"]+x["pause"]
     json.dump(scenes,open("audio/lines.json","w"));json.dump(dict(total=t+.02,lines=flat),open("timing.json","w"));print("total",t+.02)
 asyncio.run(main())

@@ -4,8 +4,8 @@ SHOUT = dict(voice="en-US-AndrewNeural", rate="+35%", pitch="+105Hz")  # lines N
 MOM = dict(voice="en-US-JennyNeural", rate="+50%", pitch="+22Hz")
 MACH = dict(voice="en-US-ChristopherNeural", rate="+5%", pitch="-22Hz")
 MAYOR = dict(voice="en-US-GuyNeural", rate="+25%", pitch="+6Hz")
-DAD = dict(voice="en-US-RogerNeural", rate="-4%", pitch="-14Hz")   # Grandpa
-MAYA = dict(voice="en-US-EmmaNeural", rate="+4%", pitch="+0Hz")   # the nurse
+DAD = dict(voice="en-US-RogerNeural", rate="-2%", pitch="-14Hz")   # Grandpa
+MAYA = dict(voice="en-US-EmmaMultilingualNeural", rate="-2%", pitch="+0Hz")   # the nurse
 # "One Memory": one complete story, no parts. n = Noah narrating, dad = Grandpa, maya = the nurse
 LINES = [
 ("n","In this town, you only get to keep one memory.",.35),
@@ -38,3 +38,13 @@ LINES = [
 ("n","But yesterday, he grabbed my hand, and he started humming.",1.7),
 ("n","And that night, I finally closed my jar.",1.2),
 ]
+
+# Direction for Noah, line by line: (rate %, pitch Hz, loudness dB). Newer Andrew voice, pitch left almost natural.
+NOAH = "en-US-AndrewMultilingualNeural"
+DIR = {0:(18,10,0),1:(20,12,0),2:(15,8,-1),3:(21,12,0),4:(21,12,0),5:(17,12,-.5),7:(19,14,0),8:(12,8,-1.5),9:(12,8,-1.5),10:(19,14,0),12:(10,10,-1.5),13:(8,6,-2.5),
+ 14:(8,6,-2.5),15:(16,8,-1),17:(23,14,1),18:(13,8,-1),19:(7,6,-2),20:(16,12,-.5),21:(7,6,-2.5),22:(7,6,-2.5),23:(15,8,-1),25:(15,10,-.5),26:(9,6,-2),27:(16,12,-.5),28:(8,8,-1.5)}
+# What is spoken when it differs from the caption: "..." is a small catch in the voice
+SAY = {2:"But when you get old... every other day you ever lived, goes dark.",9:"First, he forgot our street. Then, he forgot the song. Then... he forgot my grandma's name.",
+ 10:"And on my thirteenth birthday, I ran up to hug him! And he looked at me... and said.",11:"I'm sorry, son... Do I know you?",12:"I cried so hard... I couldn't breathe.",
+ 13:"Because he got to keep one memory. One. And I knew... it wasn't me.",14:"So, I stopped visiting. One week. Then two. Then... the whole winter.",
+ 21:"That's it. That's... the whole memory.",22:"Out of his entire life... he kept me.",24:"I don't know his name... But I sure do love him.",26:"He still... doesn't know my name.",28:"And that night... I finally closed my jar."}

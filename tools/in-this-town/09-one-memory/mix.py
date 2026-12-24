@@ -44,7 +44,7 @@ voice = np.zeros(N)
 for sc in LINES:
     for l in sc:
         a = load(l["file"])[: int((l["dur"] + 0.25) * SR)]
-        a = a * float(np.clip(0.13 / (np.sqrt(np.mean(a[np.abs(a) > .01] ** 2)) + 1e-6), .8, 2.2))   # level-match speakers (gain only)
+        a = a * float(np.clip(0.13 / (np.sqrt(np.mean(a[np.abs(a) > .01] ** 2)) + 1e-6), .8, 2.2)) * 10 ** (l.get('gain', 0) / 20)   # level-match speakers (gain only)
         put(voice, fade(a, 0.005, 0.08), l["start"])
 voice_proc = voice  # untouched narration: no EQ, no reverb, no pitch
 
