@@ -1,7 +1,7 @@
 import ssl,os,json,asyncio,subprocess,edge_tts,edge_tts.communicate as c
 c._SSL_CTX=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 exec(open("script.py").read());V=dict(n=TEEN,theo=SHOUT,mom=MOM,mach=MACH,mayor=MAYOR,dad=DAD,maya=MAYA)
-sem=asyncio.Semaphore(3)
+sem=asyncio.Semaphore(4)
 import re
 def dur(p):return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
 def tighten(f,words,keep=.24):   # cut silences inside a line down to `keep` seconds; returns (words,duration)
@@ -26,13 +26,21 @@ def tighten(f,words,keep=.24):   # cut silences inside a line down to `keep` sec
     y=np.concatenate(out).astype(np.int16);w=wave.open(f,"wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes(y.tobytes());w.close()
     print("tightened",f,[(round(a,2),round(b,2)) for a,b in cuts])
     return [dict(w=z["w"],s=mp(z["s"]),e=mp(z["e"])) for z in words],len(y)/sr
-async def take(gid,items):   # items: consecutive lines by one speaker, spoken in ONE take so the delivery flows
-    who=items[0][1];text=" ".join(SAY.get(x[0],x[2]) for x in items)
+import numpy as np
+def steady(b):   # how far a take sits from the shared note, plus how much it swings (semitones); lower is steadier
+    x=np.frombuffer(subprocess.run(["ffmpeg","-loglevel","error","-i","-","-f","f32le","-ac","1","-ar","12000","-"],input=b,capture_output=True).stdout,np.float32);o=[]
+    for k in range(0,len(x)-600,240):
+        w=x[k:k+600]*np.hanning(600)
+        if np.sqrt((w**2).mean())<.01:continue
+        a=np.correlate(w,w,"full")[599:];q=a[40:170].argmax()+40
+        if a[q]>.55*a[0]:o.append(12000/q)
+    s=12*np.log2(np.array(o)/133);return abs(float(np.median(s)))+.2*float(np.percentile(s,90)-np.percentile(s,10))
+async def record(who,items,text,off=0):
     async with sem:
         for a in range(12):
             try:
                 o=V[who]
-                if who=='n':a1,a2,_=DIR[items[0][0]];o=dict(voice=NOAH,rate=f'{a1:+d}%',pitch=f'{a2:+d}Hz')
+                if who=='n':o=dict(voice=NOAH,rate=NOAH_RATE,pitch=f'{EVEN[items[0][0]]+off:+d}Hz')
                 au=b"";w=[]
                 async for ch in edge_tts.Communicate(text,o["voice"],rate=o["rate"],pitch=o["pitch"],boundary="WordBoundary",proxy=os.environ["HTTPS_PROXY"]).stream():
                     if ch["type"]=="audio":au+=ch["data"]
@@ -40,6 +48,12 @@ async def take(gid,items):   # items: consecutive lines by one speaker, spoken i
                 if au and w:break
             except Exception as e:await asyncio.sleep(1+a)
         else:raise SystemExit("failed "+text)
+    return au,w
+async def take(gid,items):   # items: consecutive lines by one speaker, spoken in ONE take so the delivery flows
+    who=items[0][1];text=" ".join(SAY.get(x[0],x[2]) for x in items)
+    if who=='n':
+        OFF=(0,-7,7,-14,14);T=await asyncio.gather(*[record(who,items,text,o) for o in OFF]);sc=[steady(a) for a,_ in T];b=int(np.argmin(sc));au,w=T[b];print("line",items[0][0],"takes",[round(x,2) for x in sc],"kept",EVEN[items[0][0]]+OFF[b],'Hz')
+    else:au,w=await record(who,items,text)
     p=f"audio/g{gid}.mp3";open(p,"wb").write(au);D=dur(p);n=[len(x[2].split()) for x in items]
     w2=[]
     for q in w:
@@ -49,7 +63,7 @@ async def take(gid,items):   # items: consecutive lines by one speaker, spoken i
     assert sum(n)==len(w),(text,[q["w"] for q in w])
     out={};k=0
     for (i,_,t),c in zip(items,n):
-        q=w[k:k+c];s=max(0,q[0]["s"]-.06) if k else 0;nx=w[k+c]["s"]-.06 if k+c<len(w) else D;e=min(nx,q[-1]["e"]+.45);k+=c;G=DIR[i][2] if who=='n' else 0
+        q=w[k:k+c];s=max(0,q[0]["s"]-.06) if k else 0;nx=w[k+c]["s"]-.06 if k+c<len(w) else D;e=min(nx,q[-1]["e"]+.45);k+=c;G=0
         f=f"audio/l{i}.wav";subprocess.run(["ffmpeg","-y","-loglevel","error","-ss",str(s),"-t",str(e-s),"-i",p,"-af",f"afade=t=in:d=0.008,afade=t=out:st={e-s-.05}:d=0.05","-ar","48000","-ac","1",f],check=True)
         out[i]=dict(text=t,file=f,words=[dict(w=z["w"],s=z["s"]-s,e=z["e"]-s) for z in q],dur=e-s,who=who,gain=G)
         if who in("mom","dad","maya"):out[i]["words"],out[i]["dur"]=tighten(f,out[i]["words"])
@@ -58,9 +72,10 @@ async def main():
     it=[l for l in LINES if l];gs=[];sc=0;i=0;prev=None
     for l in LINES:
         if not l:prev=None;continue
-        if prev==l[0] and (l[0]!='n' or DIR[i]==DIR[i-1]):gs[-1].append((i,l[0],l[1]))
+        if prev==l[0]:gs[-1].append((i,l[0],l[1]))
         else:gs.append([(i,l[0],l[1])])
         prev=l[0];i+=1
+    one=[x for g in gs for x in g if x[1]=='n'];gs=[[x] for x in one]+[g for g in gs if g[0][1]!='n']   # one take per Noah line
     r={}
     for d in await asyncio.gather(*[take(g,x) for g,x in enumerate(gs)]):r.update(d)
     scenes=[[]];flat=[];t=.05;k=0

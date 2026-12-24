@@ -39,12 +39,8 @@ LINES = [
 ("n","And that night, I finally closed my jar.",1.2),
 ]
 
-# Direction for Noah, line by line: (rate %, pitch Hz, loudness dB). Newer Andrew voice, pitch left almost natural.
-NOAH = "en-US-AndrewMultilingualNeural"
-DIR = {0:(18,10,0),1:(20,12,0),2:(15,8,-1),3:(21,12,0),4:(21,12,0),5:(17,12,-.5),7:(19,14,0),8:(12,8,-1.5),9:(12,8,-1.5),10:(19,14,0),12:(10,10,-1.5),13:(8,6,-2.5),
- 14:(8,6,-2.5),15:(16,8,-1),17:(23,14,1),18:(13,8,-1),19:(7,6,-2),20:(16,12,-.5),21:(7,6,-2.5),22:(7,6,-2.5),23:(15,8,-1),25:(15,10,-.5),26:(9,6,-2),27:(16,12,-.5),28:(8,8,-1.5)}
-# What is spoken when it differs from the caption: "..." is a small catch in the voice
-SAY = {2:"But when you get old... every other day you ever lived, goes dark.",9:"First, he forgot our street. Then, he forgot the song. Then... he forgot my grandma's name.",
- 10:"And on my thirteenth birthday, I ran up to hug him! And he looked at me... and said.",11:"I'm sorry, son... Do I know you?",12:"I cried so hard... I couldn't breathe.",
- 13:"Because he got to keep one memory. One. And I knew... it wasn't me.",14:"So, I stopped visiting. One week. Then two. Then... the whole winter.",
- 21:"That's it. That's... the whole memory.",22:"Out of his entire life... he kept me.",24:"I don't know his name... But I sure do love him.",26:"He still... doesn't know my name.",28:"And that night... I finally closed my jar."}
+# Noah: ONE steady voice, same pace and loudness for every line. The voice drifts up and down from line to line by itself,
+# so EVEN is the small pitch setting (Hz) that brings each line back to the same note.
+NOAH = "en-US-AndrewMultilingualNeural"; NOAH_RATE = "+14%"
+EVEN = {0: 13, 1: 17, 2: 13, 3: -8, 4: 19, 5: 4, 7: -3, 8: 7, 9: -5, 10: 0, 12: -2, 13: 13, 14: -5, 15: 6, 17: -8, 18: 14, 19: -3, 20: -3, 21: 5, 22: 10, 23: 14, 25: 4, 26: 5, 27: 16, 28: 20}
+SAY = {11:"I'm sorry, son... Do I know you?",24:"I don't know his name... But I sure do love him."}
