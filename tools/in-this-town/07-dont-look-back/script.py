@@ -1,10 +1,10 @@
-TEEN = dict(voice="en-US-AndrewNeural", rate="+44%", pitch="+66Hz")   # livelier stock voice at teen pitch
-SHOUT = dict(voice="en-US-AndrewNeural", rate="+35%", pitch="+105Hz")  # lines Noah says out loud in the scene
-MOM = dict(voice="en-US-JennyNeural", rate="+50%", pitch="+22Hz")
+TEEN = dict(voice="en-US-AndrewNeural", rate="+2%", pitch="+95Hz")   # livelier stock voice at teen pitch
+SHOUT = dict(voice="en-US-AndrewNeural", rate="+0%", pitch="+120Hz")  # lines Noah says out loud in the scene
+MOM = dict(voice="en-US-JennyNeural", rate="+22%", pitch="+22Hz")
 MACH = dict(voice="en-US-ChristopherNeural", rate="+5%", pitch="-22Hz")
 MAYOR = dict(voice="en-US-GuyNeural", rate="+25%", pitch="+6Hz")
 DAD = dict(voice="en-US-BrianNeural", rate="+17%", pitch="-4Hz")
-MAYA = dict(voice="en-US-EmmaNeural", rate="+30%", pitch="+14Hz")
+MAYA = dict(voice="en-US-EmmaNeural", rate="-6%", pitch="+14Hz")
 # New story: "Don't Look Back". n = Eli narrating, theo = Eli talking in the scene, maya = his forgotten sister
 LINES = [
 ("n","In this town, it's illegal to look behind you.",.15),("n","Look back once, and you disappear.",.2),("n","And everybody forgets you. Even your own mom.",.3),None,
