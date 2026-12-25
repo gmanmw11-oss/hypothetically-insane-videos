@@ -19,15 +19,16 @@ const fallV=(x,u,t,far=0)=>{env('in',x,0);S.background=VOID;S.fog=new T.Fog(0x0d
 const held=(t,dy=0,pm={},pd={})=>{put(mom,{x:0,z:-1,aL:1.05,aR:1.05,out:.3,y:0,face:'joy|grin',...pm},t);put(dad,{x:2.0,y:1.22+dy,z:-.3,rz:1.2,hx:.05,face:'wide|o',aL:.15,out:.06,...pd},t)};
 const cutAt=(i,q)=>wd(i,q)-s(i)-.04;
 const SH=[
- // Part 2's last picture: Noah in the claw, holding Dad over the hole
- [0,(u,k,t)=>{envS();const D=s(1),v=wd(0,'and')-.05,c=mix(.55,1,ss(k,0,.8)),tug=.05*Math.sin(t*15)*1.3,y=1.42+tug,nx=X-1.62,dx=X+1.0,z=-1;
-  if(u<v)C(X-.15,2.6,7.9-.9*ss(u,0,v),X-.32,2.75,-1,52,.035,t);else C(X-.9,3.3,5.1-.3*(u-v),X-1.0,3.0,-1,50,.03,t);
-  scan(dx,2,z,1,t,1,[X+2.6,9.4,-6]);holeAt(dx,z+.15,1.35*c);setClaw(nx,y+4.02,z-.1,0);put(theoT,{x:nx,z,y,dangle:1,hx:.28,hy:.55,face:u<v?'wide|scream':'cry|wob',out:.95},t);theoT.aL.rotation.set(-.12,0,.98);theoT.aR.rotation.set(-2.5+.3*Math.sin(t*14),0,-.35);
-  put(dad,{x:dx,z,y:-.35*c,hx:-.3,hy:-.55,rz:.04*Math.sin(t*12),face:'wide|scream'},t);dad.aR.rotation.set(-.12,0,-2.35-tug);dad.aL.rotation.set(-1.1+.4*Math.sin(t*17),0,.85);
-  up(t,(i,x,zz)=>({x:x*1.35,z:zz-1.4,hx:.2,face:'wide|o'}),7)}],
+ // same start as Part 2: one shot, danger already on screen, a hit at one second, a push in and a second jolt on "tonight"
+ [0,(u,k,t)=>{envS();const g=.95,z=ss(u,g,g+.18),hit=u>g&&u<g+.35,tn=wd(0,'tonight')-.05,q=back(cl((u-tn)/.4)),dr=.75*back(cl((u-g)/.3))+.35*q,nx=X-1.62,dx=X+1,tug=.05*Math.sin(t*17),y=1.42-dr+tug;
+  C(X+mix(-.2,-.35,z)-.1*k,mix(2.2,3.2,z),mix(7.8,6.5,z)-.3*k,X+mix(-.3,-.33,z),mix(2.7,2.45,z)-.3*q,-1,53,u>tn&&u<tn+.3?.08:hit?.1:.03,t);
+  scan(dx,2,-1,1,t,1,[X+2.6,9.4,-6]);if(u>g)pool.visible=false;holeAt(dx,-.85,mix(.75,1.0,cl(u/g))+.45*z);setClaw(nx,y+4.02,-1.1,0);
+  put(theoT,{x:nx,z:-1,y,dangle:1,hx:.3,hy:.55,face:u>tn?'cry|scream':'wide|scream',out:.95},t);theoT.aL.rotation.set(-.12,0,.98);theoT.aR.rotation.set(-2.5+.3*Math.sin(t*14),0,-.35);
+  put(dad,{x:dx,z:-1,y:-.1-dr,hx:-.3,hy:-.5,rz:.05*Math.sin(t*12),face:'wide|scream',nb:1},t);dad.aR.rotation.set(-.12,0,-2.35-tug);dad.aL.rotation.set(-1.2+.5*Math.sin(t*17),0,.9);
+  up(t,(i,x,zz)=>({x:x*1.35,z:zz-1.4,hx:.25,face:'wide|o'}),7)}],
  [s(1),(u,k,t)=>{envS();C(X-.7,4.0,3.0-.2*k,X+.05,1.55,-1,46,.02,t);holeAt(X,-1,1.35);put(dad,{x:X,z:-1,y:-1.55,who:'dad',hx:-.5,hy:-.2,face:'sad|smile',aL:.6,out:.5,nb:1},t);dad.aR.rotation.set(-2.75,0,-.1+.04*Math.sin(t*15))}],
- [s(2),(u,k,t)=>{envS();const v=cutAt(2,'let')+.12,q=ss(u,v,v+.7),y=1.42+2.2*q*q,nx=X-1.62,dx=X+1;C(X-.3,2.7,6.6,X-.3,2.6+.4*q,-1,48,.015,t);holeAt(dx,-.85,1.35);setClaw(nx,y+4.02,-1.1,0);put(theoT,{x:nx,z:-1,y,dangle:1,hx:.3,hy:.55,face:'cry|scream',out:.95},t);theoT.aL.rotation.set(-.12-.5*q,0,.98+.2*q);theoT.aR.rotation.set(-2.5,0,-.35);
-  put(dad,{x:dx,z:-1,y:-.35-3.4*q*q,hx:-.35,hy:-.5,face:'sad|smile'},t);dad.aR.rotation.set(-.12,0,-2.35);dad.aL.rotation.set(-1.1,0,.85);up(t,(i,x,zz)=>({x:x*1.35,z:zz-1.4,hx:.25,face:'wide|o'}),7)}],
+ [s(2),(u,k,t)=>{envS();const v=cutAt(2,'let')+.12,w0=cutAt(2,'so'),q=ss(u,v,v+.7),y=.32+2.6*q*q,nx=X-1.62,dx=X+1;if(u<w0)C(X-1.0,2.9,3.5-.3*u,X-1.3,2.75,-1,46,.02,t);else C(X-.5,2.7,6.5,X-.38,2.1+.5*q,-1,48,.015,t);holeAt(dx,-.85,1.35);setClaw(nx,y+4.02,-1.1,0);put(theoT,{x:nx,z:-1,y,dangle:1,hx:.3,hy:.55,face:'cry|scream',out:.95},t);theoT.aL.rotation.set(-.12-.5*q,0,.98+.2*q);theoT.aR.rotation.set(-2.5,0,-.35);
+  put(dad,{x:dx,z:-1,y:-1.2-3.2*q*q,hx:-.35,hy:-.5,face:'sad|smile'},t);dad.aR.rotation.set(-.12,0,-2.35);dad.aL.rotation.set(-1.1,0,.85);up(t,(i,x,zz)=>({x:x*1.35,z:zz-1.4,hx:.25,face:'wide|o'}),7)}],
  [s(3),(u,k,t)=>{const v=cutAt(3,'gone')-.3;if(u<v){const x=750;fallV(x,u,t);const d=u*4.2;C(x+.2,5.4,.9,x,0,0,56,.02,t);put(dad,{x,y:1.2-d,z:1.3,lie:1,face:'sad|o',aL:1.5+.25*Math.sin(t*11),aR:1.5-.25*Math.sin(t*11),out:.35},t);fly.forEach((f,i)=>{const q=f.userData;f.scale.set(q.s*.4,q.s*.4,q.s*.4);const a=i*2.4;f.position.set(x+Math.sin(a)*(2.2+q.s),((t*13+q.y)%18)-13,Math.cos(a)*(2.2+q.s))})}
   else{envS();const w=u-v;C(X+.5,4.4-.3*w,5.0-.4*w,X,.5,-1,46);holeAt(X,-1,1.3*(1-ss(w,.05,.45)));lone.visible=true;lone.position.set(X+1.0,.16,-.4);lone.rotation.z=1.45}}],
  [s(4),(u,k,t)=>{env('night');const v=cutAt(4,'all');if(u<v){const y=30-u*5.5;put(theoT,{x:0,z:0,y,dangle:1,aL:.5,out:.35,face:'cry|frown',hx:.3,ry:.2},t);setClaw(0,y+3.95,0,0);C(.5,y+2.9,4.8,0,y+2.3,0,48,.015,t);fly.forEach(m=>{const d=m.userData;m.visible=true;m.scale.set(d.s,d.s*.6,d.s);m.position.set(d.x*1.15,y-8+((t*9+d.y)%18),d.z-1)})}
