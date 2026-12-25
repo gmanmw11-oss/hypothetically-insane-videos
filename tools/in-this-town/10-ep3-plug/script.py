@@ -6,7 +6,7 @@ DAD = dict(voice="en-US-BrianNeural", rate="+17%", pitch="-4Hz")
 V = dict(n=NOAH, theo=NOAH, mom=MOM, mach=MACH, dad=DAD); SAY = {}; SOFT = {}
 # Part 3: the viewers voted MOM, so Noah lets go of Dad. The new vote (the plug) costs something either way.
 LINES = [
-("n","In this town, it's illegal to be the shortest. Tonight, that's my dad.",.15),None,
+("n","It's illegal to be the shortest. Tonight, that's my dad.",.15),None,
 ("dad","Let go, Noah!",.15),None,
 ("n","You picked my mom. So I let go.",.45),None,
 ("n","The clouds closed, and he was gone.",.55),None,

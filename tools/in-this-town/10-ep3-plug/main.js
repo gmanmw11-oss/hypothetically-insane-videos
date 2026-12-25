@@ -229,7 +229,7 @@ const held=(t,dy=0,pm={},pd={})=>{put(mom,{x:0,z:-1,aL:1.05,aR:1.05,out:.3,y:0,f
 const cutAt=(i,q)=>wd(i,q)-s(i)-.04;
 const SH=[
  // same start as Part 2: one shot, danger already on screen, a hit at one second, a push in and a second jolt on "tonight"
- [0,(u,k,t)=>{envS();const g=.95,z=ss(u,g,g+.18),hit=u>g&&u<g+.35,tn=wd(0,'tonight')-.05,q=back(cl((u-tn)/.4)),dr=.75*back(cl((u-g)/.3))+.35*q,nx=X-1.62,dx=X+1,tug=.05*Math.sin(t*17),y=1.42-dr+tug;
+ [0,(u,k,t)=>{envS();const g=.6,z=ss(u,g,g+.18),hit=u>g&&u<g+.35,tn=wd(0,'tonight')-.05,q=back(cl((u-tn)/.4)),dr=.75*back(cl((u-g)/.3))+.35*q,nx=X-1.62,dx=X+1,tug=.05*Math.sin(t*17),y=1.42-dr+tug;
   C(X+mix(-.2,-.35,z)-.1*k,mix(2.2,3.2,z),mix(7.8,6.5,z)-.3*k,X+mix(-.3,-.33,z),mix(2.7,2.45,z)-.3*q,-1,53,u>tn&&u<tn+.3?.08:hit?.1:.03,t);
   scan(dx,2,-1,1,t,1,[X+2.6,9.4,-6]);if(u>g)pool.visible=false;holeAt(dx,-.85,mix(.75,1.0,cl(u/g))+.45*z);setClaw(nx,y+4.02,-1.1,0);
   put(theoT,{x:nx,z:-1,y,dangle:1,hx:.3,hy:.55,face:u>tn?'cry|scream':'wide|scream',out:.95},t);theoT.aL.rotation.set(-.12,0,.98);theoT.aR.rotation.set(-2.5+.3*Math.sin(t*14),0,-.35);
