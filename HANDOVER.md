@@ -79,7 +79,8 @@ bash /home/user/hi-engine2/build.sh <video_dir> voice check video mix final   # 
 - **Voice rule for new episodes:** use the exact voice settings of "illegal to be the tallest" (`06-ep1-tallest-final/script.py`: Andrew +44%, +66Hz; Mom +50%, +22Hz). I said the "emotional" version (`emo.py`, computer-stretched pitch) sounded robotic and asked for the words to be pronounced properly, so don't use it.
 - Start episodes with the words "In this town..." (I asked for this on Ep 2).
 - Council lessons for this series: danger in the first frame, don't explain the same thing twice, keep the rule's logic airtight, scared faces and something moving at the end, a vote where both choices cost something, vote cards on screen.
-- **Ep 3 (next):** depends on the MOM or DAD vote. Start from `05-ep2-shortest`.
+- **Ep 3:** `ep03-plug-final*.mp4` (48s, source `10-ep3-plug`). The votes picked **MOM**. Noah lets go of Dad and goes home; Mom asks what is under the clouds ("We are"), Dad falls out of the sky, and Mom stands up to her full height and catches him. That makes her the tallest, so the claw takes her. Noah finds the claw's plug. Vote: **PULL** (nobody is ever taken again, but everyone up there is stuck forever) or **LEAVE** (it takes Mom). Noah is one voice setting for the whole video (Ep 2's: +36%, +66Hz), one take. Not scored by the council. I said not to change Part 2.
+- **Ep 4 (next):** depends on the PULL or LEAVE vote. Start from `10-ep3-plug`. Loose end to use: where are all the other people who fell?
 
 ## Puzzles: "Find the Odd Emoji" (`puzzles/find-the-odd-emoji/`, source `tools/hi-shorts/emoji/`)
 - **#1:** shows the answers (red circle), with 4 levels at 6s each.
